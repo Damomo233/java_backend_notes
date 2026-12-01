@@ -22,8 +22,8 @@
 byte minute = 59;
 short altitude = 2400;
 int count = 120_000;
-long total = 3_000_000_000L; // 注意必须要写L，不写L的数默认为int类型
-float ratio = 0.125F;
+long total = 3_000_000_000L; // 注意必须要写L，不写L的zheng'shi数默认为int类型
+float ratio = 0.125F;       // 注意必须写
 double price = 4.2;
 char grade = '优';
 boolean active = true;
