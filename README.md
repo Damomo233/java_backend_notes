@@ -5,6 +5,9 @@
 ## 知识目录
 
 - [JavaSE 笔记索引](notes/JavaSE/README.md)
+- [Day01 · Java 基础入门](notes/JavaSE/README.md#javase-day01)
+- [Day02 · 基本类型、运算符与 Scanner](notes/JavaSE/README.md#javase-day02)
+- [Day03 · 流程控制与 Random](notes/JavaSE/README.md#javase-day03)
 
 ## 主要学习来源
 
