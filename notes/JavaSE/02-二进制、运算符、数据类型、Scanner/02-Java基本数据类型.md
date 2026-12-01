@@ -27,7 +27,7 @@ float ratio = 0.125F;       // 注意必须写要写F/f, 不写F/f的小数字�
 double price = 4.2;
 char grade = '优';
 boolean active = true;
-String label = "温度";
+String label = "温度";      
 ```
 
 常见无后缀整数字面量是 `int`，需要 `long` 字面量时写 `L`；普通带小数点的字面量默认是 `double`，需要 `float` 时写 `F`。`byte minute = 59` 可以编译，因为常量 59 落在 `byte` 范围内；用一个普通 `int` 变量给 `byte` 赋值时，编译器不会根据它碰巧保存的值自动缩窄。
