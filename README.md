@@ -1,6 +1,6 @@
-# Java Backend Notes
+# Java 后端知识笔记
 
-Java 后端技术学习笔记。
+按课程 Day 和 Lecture 组织的 Java 后端技术笔记。
 
 ## 知识目录
 
