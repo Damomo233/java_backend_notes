@@ -68,5 +68,23 @@ System.out.println("Age: " + age);
 System.out.println("Name: [" + name + "]");
 
 ```
-输入 20 Anna Liu，返回 Age:20 Name: [" Anna Liu"] (Anna前带空格)   
-正常情况没法写两行，因为第一行int输入完按回车，nuextline提取到回车
+输入 20 Anna Liu，返回 Age:20 Name: [ Anna Liu] (Anna前带空格)   
+正常情况没法写两行，因为第一行int输入完按回车，nuextline提取到回车这个空字符并返回，因此答案是返回 Age:20 Name: []  
+
+```java
+Scanner sc = new Scanner(System.in);
+
+System.out.println("Enter your age:");
+int age = sc.nextInt();
+sc.nextLine();                          // 消除回车，space影响
+
+System.out.println("Enter your name:");
+String name = sc.nextLine();
+
+System.out.println("Age: " + age);
+System.out.println("Name: [" + name + "]");
+
+```
+输入 20 Anna Liu，会继续下一步"Enter your name:"， 输入Anna Liu， 返回 Age:20 Name: ["Anna"]   
+第一行20， 按回车第二行会继续下一步...， 输入Anna Liu， 返回 Age:20 Name: ["Anna"]  
+因此有多次输入时，在输入与输入之间插入.nextspace可以规避空字符问题
