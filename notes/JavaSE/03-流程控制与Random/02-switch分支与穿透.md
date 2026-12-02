@@ -11,7 +11,7 @@
 掌握 `if-else` 和基本数据类型。下文沿用课程的传统冒号式 `switch`。
 
 ## 1. 从匹配的标签开始执行
-
+switch 通过比较值来决定进入哪个分支
 ```java
 String day = "周三";
 switch (day) {
