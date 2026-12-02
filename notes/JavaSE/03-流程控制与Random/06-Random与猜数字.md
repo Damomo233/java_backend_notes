@@ -41,7 +41,7 @@ public class GuessNumber {
         int target = random.nextInt(100) + 1;
         Scanner input = new Scanner(System.in);
 
-        while (true) {
+        while (true) {                              // 
             System.out.println("请输入一个整数");
             int guess = input.nextInt();
 
