@@ -37,3 +37,36 @@ String group = input.nextLine();
 ```
 
 第二行可以输入 `Blue Team`。当输入协议允许把名称写在人数同一行时，应保留第一次 `nextLine()` 的结果，而不是丢弃它。
+
+
+## 3.  实例
+```java
+Scanner sc = new Scanner(System.in);
+
+System.out.println("Enter your age:");
+int age = sc.nextInt();                    // 读取下一个整数 token
+
+System.out.println("Enter your name:");     // 读取下一个（也只有一个）字符串 token
+String name = sc.next();
+
+System.out.println("Age: " + age);
+System.out.println("Name: [" + name + "]");
+
+```
+输入 20 Anna Liu，或者Line1 20, Line2 Anna Liu,  返回 Age:20 Name: ["Anna"]  
+
+```java
+Scanner sc = new Scanner(System.in);
+
+System.out.println("Enter your age:");
+int age = sc.nextInt();                    
+
+System.out.println("Enter your name:");     
+String name = sc.sc.nextLine();          // 读取一整行
+
+System.out.println("Age: " + age);
+System.out.println("Name: [" + name + "]");
+
+```
+输入 20 Anna Liu，返回 Age:20 Name: [" Anna Liu"] (Anna前带空格)   
+正常情况没法写两行，因为第一行int输入完按回车，nuextline提取到回车
