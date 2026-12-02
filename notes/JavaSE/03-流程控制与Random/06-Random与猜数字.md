@@ -41,8 +41,8 @@ public class GuessNumber {
         int target = random.nextInt(100) + 1;
         Scanner input = new Scanner(System.in);
 
-        while (true) {                              // 
-            System.out.println("请输入一个整数");
+        while (true) {                       // 不知道循环次数就用while循环，死循环直到猜对break
+            System.out.println("请输入一个整数");       // 这个模板可以套在很多地方
             int guess = input.nextInt();
 
             if (guess < target) {
