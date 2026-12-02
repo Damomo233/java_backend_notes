@@ -14,7 +14,7 @@
 快捷方式：fori自动补全for循环格式，把i的数字放进去就行
 ```java
 for (int i = 0; i < 3; i++) {
-    System.out.println(i);      
+    System.out.println(i);      // 批量生成数据 
 }
 ```
 
