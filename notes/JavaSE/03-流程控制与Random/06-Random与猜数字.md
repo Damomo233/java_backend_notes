@@ -12,13 +12,13 @@
 
 ## 1. 生成指定区间的随机整数
 
-导入 `java.util.Random`，用 `new Random()` 创建一个伪随机数生成器，然后调用 `nextInt(bound)`。给定正整数 `bound`，结果从 0 到 `bound - 1`，两端都可能出现。若 `bound <= 0`，调用会抛出 `IllegalArgumentException`。
+导入 `java.util.Random`，用 `new Random()` 创建一个伪随机数生成器，然后调用 `nextInt(bound)`。给定正整数 `bound`，结果从 0 到 `bound - 1`，两端都可能出现。若 `bound <= 0`，调用会抛出 `IllegalArgumentException`。 
+
+一个快捷键使用方法：选中body需要的语句后按ctrl + alt + t，再选所需循环体/分支条件。
 
 ### 1.1 数清取值的个数，再平移起点
 
-要生成包含两端的区间 `[low, high]`，先算出元素个数 `high - low + 1`，再把从 0 开始的结果整体加上 `low`。下面的区间都能用正 `int` 表示这个元素个数。处理跨度很大的区间时，要先防止计算宽度时发生 `int` 溢出。    
-一个快捷键使用方法：选中body需要的语句后按ctrl + alt + t，再选所需循环体/条件
-
+要生成包含两端的区间 `[low, high]`，先算出元素个数 `high - low + 1`，再把从 0 开始的结果整体加上 `low`。下面的区间都能用正 `int` 表示这个元素个数。处理跨度很大的区间时，要先防止计算宽度时发生 `int` 溢出。
 
 
 | 目标区间 | 调用 | 两端如何得到 |
