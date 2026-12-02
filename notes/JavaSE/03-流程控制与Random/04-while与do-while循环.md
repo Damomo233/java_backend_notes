@@ -16,7 +16,7 @@
 int remaining = 3;
 while (remaining > 0) {
     System.out.println(remaining);
-    remaining--;
+    remaining--;        // 迭代语句，非常重要
 }
 System.out.println("完成");
 ```
