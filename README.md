@@ -9,6 +9,7 @@
 - [Day02 · 基本类型、运算符与 Scanner](notes/JavaSE/README.md#javase-day02)
 - [Day03 · 流程控制与 Random](notes/JavaSE/README.md#javase-day03)
 - [Day04 · 数组](notes/JavaSE/README.md#javase-day04)
+- [Day05 · 方法](notes/JavaSE/README.md#javase-day05)
 
 ## 主要学习来源
 
