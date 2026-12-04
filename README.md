@@ -10,6 +10,7 @@
 - [Day03 · 流程控制与 Random](notes/JavaSE/README.md#javase-day03)
 - [Day04 · 数组](notes/JavaSE/README.md#javase-day04)
 - [Day05 · 方法](notes/JavaSE/README.md#javase-day05)
+- [Day06 · 编程案例实战](notes/JavaSE/README.md#javase-day06)
 
 ## 主要学习来源
 
