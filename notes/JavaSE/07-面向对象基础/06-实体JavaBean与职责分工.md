@@ -1,0 +1,87 @@
+# Lecture 6：实体 JavaBean 与职责分工
+
+## Learning Objectives
+
+- 编写采用常见 JavaBean 属性约定的数据类。
+- 通过构造器将数据对象交给负责判定的类。
+- 解释数据更新后，持有同一引用的业务对象为何能读到新值。
+
+## Prerequisites
+
+理解私有字段、构造器、实例方法与共享引用。
+
+## 1. 描述数据属性
+
+**JavaBean 属性（Bean property）** 可按访问方法的命名约定暴露给调用者和工具。这里采用常见的可读写数据类写法。
+
+| 组成 | 本例 |
+|---|---|
+| 私有字段 | `title` 与 `pagesRead` |
+| 公开无参构造器 | `new ReadingEntry()`，允许先创建再逐项填写 |
+| 公开属性访问方法 | `getTitle()` / `setTitle(String)`、`getPagesRead()` / `setPagesRead(int)` |
+
+getter 无参并返回属性值，setter 接收同类型的值，通常返回 `void`。基本类型 `boolean` 的 getter 也可使用 `isXxx()`。有参构造器可与无参构造器并存，用于一次填写必需信息。
+
+## 2. 将规则放到需要它的类
+
+在阅读记录场景中，`ReadingEntry` 保存某一次阅读的数据，`ReadingGoal` 保存某项页数目标并据此判断阅读记录。目标规则可以独立于数据类变化。
+
+```java
+public class ReadingEntry {
+    private String title;
+    private int pagesRead;
+
+    public ReadingEntry() {
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public int getPagesRead() {
+        return pagesRead;
+    }
+
+    public void setPagesRead(int pagesRead) {
+        this.pagesRead = pagesRead;
+    }
+
+    public static void main(String[] args) {
+        ReadingEntry entry = new ReadingEntry();
+        entry.setTitle("Ocean Atlas");
+        entry.setPagesRead(19);
+
+        ReadingGoal goal = new ReadingGoal(entry, 20);
+        System.out.println(entry.getTitle() + " " + goal.isReached());
+        entry.setPagesRead(20);
+        System.out.println(entry.getTitle() + " " + goal.isReached());
+    }
+}
+
+class ReadingGoal {
+    private final ReadingEntry entry;
+    private final int targetPages;
+
+    ReadingGoal(ReadingEntry entry, int targetPages) {
+        this.entry = entry;
+        this.targetPages = targetPages;
+    }
+
+    boolean isReached() {
+        return entry.getPagesRead() >= targetPages;
+    }
+}
+```
+
+输出如下。
+
+```text
+Ocean Atlas false
+Ocean Atlas true
+```
+
+`ReadingGoal` 的构造器保存了调用方提供的引用。更新 `entry` 的字段后，`isReached()` 从同一个对象重新读取页数。`final` 让目标对象内的 `entry` 字段保持指向同一条记录，记录本身仍可通过 `setPagesRead` 更新。
