@@ -12,6 +12,7 @@
 - [Day05 · 方法](notes/JavaSE/README.md#javase-day05)
 - [Day06 · 编程案例实战](notes/JavaSE/README.md#javase-day06)
 - [Day07 · 面向对象基础](notes/JavaSE/README.md#javase-day07)
+- [Day08 · 常用 API](notes/JavaSE/README.md#javase-day08)
 
 ## 主要学习来源
 
