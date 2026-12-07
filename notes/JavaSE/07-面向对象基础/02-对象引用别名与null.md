@@ -25,7 +25,8 @@
 ## 2. 创建新对象与复制引用  
 
 ReferenceDemo.java, main方法先到方法区，main方法提取到栈内存运行。  
-main里first / spare都是变量，变量储存在栈内存里并开辟一块空间。
+main里first / spare都是变量，变量会开辟一块内存空间放在栈内存里。
+new出来的对象Tray()会开辟一块内存空间放在堆内存里
 
 ```java
 public class ReferenceDemo {
