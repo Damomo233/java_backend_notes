@@ -12,7 +12,7 @@
 
 ## 1. this 表示当前对象
 
-**`this`** 表示当前实例。对于 `afternoon.hasAtLeast(3)`，方法体中的 `this` 指向 `afternoon` 引用的对象。两个对象执行同一方法体时，会各自读取自己的字段。构造器中的 `this` 指向正在初始化的实例。
+**`this`** 表示当前实例。this可用于实例方法的构建，来拿到当前对象。对于 `afternoon.hasAtLeast(3)`，方法体中的 `this` 指向 `afternoon` 引用的对象。两个对象执行同一方法体时，会各自读取自己的字段。构造器中的 `this` 指向正在初始化的实例。this.sout
 
 ```java
 public class SeatCounter {
