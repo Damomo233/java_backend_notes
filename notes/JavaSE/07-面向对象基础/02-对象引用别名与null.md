@@ -30,6 +30,8 @@ main里first / spare都是**变量**，变量会开辟一块内存空间放在**
 
 new出来的**对象**Tray()会开辟一块内存空间放在**堆内存**里 + 拥有自己的地址。对象开辟出来的内存空间里还会存放对象拥有的属性，属性会有默认值。该内存空间还会储存类class的地址信息，该class 地址所指的class目前在方法区里。该class地址就会去找对应class所拥有的属性/方法。
 
+如果一个变量储存的是地址，那么这个变量就是引用类型的变量。
+
 ```java
 public class ReferenceDemo {
     static class Tray {
