@@ -20,15 +20,8 @@ get/set方法的快捷创立方法：右键，选择generate - getter and setter
 
 Javabean的作用就是储存/读取对象数据，不能干别的。实际开发长敬场景中数据存储（实体类）和业务开发会分开设计
 
-
-
-| 组成 | 本例 |
-|---|---|
-| 私有字段 | `title` 与 `pagesRead` |
-| 公开无参构造器 | `new ReadingEntry()`，允许先创建再逐项填写 |
-| 公开属性访问方法 | `getTitle()` / `setTitle(String)`、`getPagesRead()` / `setPagesRead(int)` |
-
 getter 无参并返回属性值，setter 接收同类型的值，通常返回 `void`。基本类型 `boolean` 的 getter 也可使用 `isXxx()`。有参构造器可与无参构造器并存，用于一次填写必需信息。
+
 
 ## 2. 将规则放到需要它的类
 
