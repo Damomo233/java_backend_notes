@@ -38,6 +38,9 @@ String中有许多的创建方法，常见的包括直接创建 + 构造器，�
 
 e.g. String s2 = new String("a,b,c")是创建了两个变量，"a,b,c"是在字符串常量池中，new的新对象放在堆内存中    String s1 = "a,b,c" System.out.println(s1 == s2)输出的是false因为s2指向的是new出来的新对象。
 
+
+
+
 ```java
 import java.nio.charset.StandardCharsets;
 
