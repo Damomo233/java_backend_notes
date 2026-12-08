@@ -63,9 +63,9 @@ public class ReadingEntry {
     }
 }
 
-class ReadingGoal {
-    private final ReadingEntry entry;
-    private final int targetPages;
+class ReadingGoal {     // 定义业务类
+    private ReadingEntry entry;
+    private int targetPages;
 
     ReadingGoal(ReadingEntry entry, int targetPages) {
         this.entry = entry;
