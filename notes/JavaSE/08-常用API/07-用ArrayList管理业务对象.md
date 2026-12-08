@@ -22,110 +22,147 @@
 
 每次成功录入都构造新的对象。若反复修改同一个可变对象并将其加入列表，多个位置会保存指向它的引用，浏览时就可能看到重复的最新值。
 
-## 2. 从控制台录入和查询
+## 2. 代码录入
 
-示例把费用表示为整数分。输入采用逐行读取，名称和说明可以包含空格。一次新增操作先取得完整的三行，再执行校验和写入。
+
+```java
+public class Food {
+    private String name;
+    private double price;
+    private String disc;        //描述
+
+    public Food(String name, double price, String disc) {
+        this.name = name;
+        this.price = price;
+        this.disc = disc;
+    }
+
+    public Food() {
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    public String getDisc() {
+        return disc;
+    }
+
+    public void setDisc(String disc) {
+        this.disc = disc;
+    }
+}
+```     
 
 ```java
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class ExhibitConsole {
-    private static class Exhibit {
-        private final String name;
-        private final int feeCents;
-        private final String description;
+public class FoodOperator {
 
-        Exhibit(String name, int feeCents, String description) {
-            this.name = name;
-            this.feeCents = feeCents;
-            this.description = description;
+    /** 每创建一个 FoodOperator 对象，Java 就给它创建一个空的菜品列表，
+     并把这个列表的引用存进它的 foodlist 字段里。**/
+    private ArrayList<Food> foodlist = new ArrayList<>();
+
+    public void addFood(){
+        // 创建一个菜品对象，封装菜品信息
+        Food food =  new Food();
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("请您输入该菜品名称");
+        String name = sc.next();
+        food.setName(name);
+
+        System.out.println("请您输入该菜品价格");
+        double price = sc.nextDouble();
+        food.setPrice(price);
+
+        System.out.println("请您输入该菜品描述");
+        String disc = sc.next();
+        food.setDisc(disc);
+
+        // 更新集合中的菜品信息
+        foodlist.add(food);
+
+
+    }
+    
+    public void showFood(){
+        if(foodlist.size() == 0){
+            System.out.println("还没有上架菜品，请商家菜品！");
+            return;
         }
+        for (int i = 0; i < foodlist.size(); i++) {
+            Food f = foodlist.get(i);
+            System.out.println(f.getName());
+            System.out.println(f.getPrice());
+            System.out.println(f.getDisc());
+            System.out.println("======================");
 
-        String display() {
-            return name + " | " + feeCents + " 分 | " + description;
+            
         }
     }
 
-    private final ArrayList<Exhibit> exhibits = new ArrayList<>();
+    //负责展示页面
+    public void start(){
+        while (true) {
+            System.out.println("请选择功能:");
+            System.out.println("1. 添加菜品信息");
+            System.out.println("2.展示菜品信息");
+            System.out.println("3.退出");
+            Scanner sc = new Scanner(System.in);
 
-    private void add(Scanner input) {
-        String[] fields = new String[3];
-        for (int i = 0; i < fields.length; i++) {
-            if (!input.hasNextLine()) {
-                System.out.println("录入不完整");
-                return;
+            System.out.println("请选择你的操作：");
+            int num = sc.nextInt();
+            switch(num){
+                case 1:
+                    addFood();
+                    break;
+
+                case 2:
+                    showFood();
+                    break;
+
+                case 3:
+                    System.out.println("下次光临！");
+                    return;     // 用return完全退出
+
+                default:
+                    System.out.println("请重新输入选择：");
+
             }
-            fields[i] = input.nextLine().strip();
         }
 
-        try {
-            int feeCents = Integer.parseInt(fields[1]);
-            if (fields[0].isEmpty() || feeCents < 0 || fields[2].isEmpty()) {
-                System.out.println("字段无效");
-                return;
-            }
-            exhibits.add(new Exhibit(fields[0], feeCents, fields[2]));
-            System.out.println("已新增");
-        } catch (NumberFormatException e) {
-            System.out.println("费用需要是整数分");
-        }
-    }
 
-    private void show() {
-        if (exhibits.isEmpty()) {
-            System.out.println("暂无活动");
-        }
-        for (Exhibit exhibit : exhibits) {
-            System.out.println(exhibit.display());
-        }
-    }
-
-    void run(Scanner input) {
-        while (input.hasNextLine()) {
-            String command = input.nextLine().strip();
-            switch (command) {
-                case "新增" -> add(input);
-                case "浏览" -> show();
-                case "退出" -> { return; }
-                default -> System.out.println("请输入 新增、浏览 或 退出");
-            }
-        }
-    }
-
-    public static void main(String[] args) {
-        try (Scanner input = new Scanner(System.in)) {
-            new ExhibitConsole().run(input);
-        }
     }
 }
+
+```     
+
+```java
+public class FoodTest {
+    public static void main(String[] args) {
+        FoodOperator operator = new FoodOperator();
+        operator.start();
+
+    }
+}
+
 ```
 
-以 JDK 17 运行并输入下列各行。每次输入 `新增` 后，接着输入名称、费用和说明。
 
-```text
-浏览
-新增
-纸艺 工坊
-1200
-适合 初学者
-新增
-版画
-900
-自备围裙
-浏览
-退出
-```
-
-运行输出如下。
-
-```text
-暂无活动
-已新增
-已新增
-纸艺 工坊 | 1200 分 | 适合 初学者
-版画 | 900 分 | 自备围裙
-```
 
 菜单和录入方法共用一个 `Scanner`。多个扫描器读取同一个输入流时，其缓冲区可能提前取走另一处逻辑要读取的内容。把新增操作放在校验结束后，浏览就只会看到已完整录入的记录。
 
