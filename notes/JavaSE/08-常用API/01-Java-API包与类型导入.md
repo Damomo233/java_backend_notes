@@ -52,11 +52,4 @@ public class DateNames {
 }
 ```
 
-可用 `javac -d out DateNames.java` 编译，再用 `java -cp out museum.guide.DateNames` 启动。运行输出如下。
-
-```text
-5000
-12000
-```
-
-`import java.util.Date;` 允许这个文件把 `Date` 解析为 `java.util.Date`。另一种日期类型用完整名称指明。给同一个文件再添加 `import java.sql.Date;` 会产生简单名冲突。
+只需把类名写出来后按回车，选择当前类名所在包即可，但另一个同名类名enter后会带包名来访问
