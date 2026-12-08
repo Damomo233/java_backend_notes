@@ -96,13 +96,13 @@ public class StudentOperator {          // 定义业务类
 public class Test {
     public static void main(String[] args) {        // Test类中的main方法
         // 目标：掌握实体类的书写要求、特点、应用场景
-        Student s1 = new Student();
-        s1.setName("播妞");
+        Student s1 = new Student();     // 创建Student(javabean)类对象
+        s1.setName("小红");                 
         s1.setScore(99);
         System.out.println(s1.getName());
         System.out.println(s1.getScore());
 
-        StudentOperator operator = new StudentOperator(s1);
+        StudentOperator operator = new StudentOperator(s1);     // // 创建Student(javabean)类对象
         operator.printPass();
     }
 }
