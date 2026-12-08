@@ -31,7 +31,7 @@ Arraylist<String> list2 = new Arraylist<>()     // 从jdk1.7开始可以这么�
 | `get(i)` | 读取位置 `i` | 该位置的元素 |
 | `set(i, e)` | 替换已存在的元素，大小不变 | 被替换的旧元素 |
 | `remove(i)`，其中 `i` 为 `int` | 删除该位置的元素，后续元素左移 | 被删除的元素 |
-| `remove(object)` | 删除第一个相等元素 | 是否找到并删除 |
+| `remove(object)` | 删除第一个相等元素，后续元素左移 | 是否找到并删除 |
 | `size()` / `isEmpty()` | 查询元素数 / 是否为空 | `int` / `boolean` |
 
 `get`、`set` 和按索引删除都要求 `0 <= i < size()`。插入允许 `i == size()`，此时等同于追加。索引越界会抛出 `IndexOutOfBoundsException`。
