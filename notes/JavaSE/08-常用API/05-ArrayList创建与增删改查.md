@@ -18,7 +18,7 @@
 
 ## 2. 创建Arraylist的对象       
 
-Arraylist list = new Arraylist()
+Arraylist list = new Arraylist() //任意数组都可以
 
 
 ## 3. 常用方法和索引范围
