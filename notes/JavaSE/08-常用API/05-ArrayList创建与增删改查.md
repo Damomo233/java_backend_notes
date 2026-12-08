@@ -18,7 +18,8 @@
 
 ## 2. 创建Arraylist的对象       
 
-Arraylist list = new Arraylist() //任意数组都可以
+Arraylist list1 = new Arraylist() //任意数据类型都可以是list1的元素
+Arraylist<String> list2 = new Arraylist<String> //任意数据类型都可以是list1的元素
 
 
 ## 3. 常用方法和索引范围
