@@ -16,7 +16,9 @@
 
 `new ArrayList<String>(10)` 创建的仍是空列表，直接访问索引 0 会越界。尖括号内指定元素类型，`new ArrayList<>()` 可以从赋值目标推断右侧的类型参数。基本类型要用包装类，例如使用 `ArrayList<Integer>` 保存整数。
 
-## 2. 创建Arraylist的对象
+## 2. 创建Arraylist的对象       
+
+Arraylist = 
 
 
 ## 3. 常用方法和索引范围
