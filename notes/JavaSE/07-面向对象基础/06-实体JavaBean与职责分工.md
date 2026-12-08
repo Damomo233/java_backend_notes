@@ -69,11 +69,12 @@ public class ReadingEntry {
  ```java
 public class StudentOperator {          // 定义业务类
 
-    // 定义成员变量（相当于类-StudentOperator的属性）。Student是数据类型，即前面定义的实体类。
+    /** 这一行在定义成员变量（相当于类-StudentOperator的属性）。Student是数据类型，即前面定义的实体类。
+    student	是成员变量的名称。
+    可类比之前的变量定义：private int age; private String name; private Student student;**/
     private Student student;        
     
-
-    public StudentOperator(Student student) {
+    public StudentOperator(Student student) {       //
         this.student = student;
     }
 }
