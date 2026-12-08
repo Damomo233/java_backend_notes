@@ -19,7 +19,7 @@ String中有许多的创建方法，常见的包括直接创建 + 构造器，�
 | 已有数据 | 写法 | 含义 |
 | --- | --- | --- |
 | 直接双引号 | `String variable = "xxx"` | 直接引用相应字面量,variable 储存的是地址，打印会直接打印字符串内容 |
-| 空文本 | `public String()` | 创建一个空白字符串对象，不含任何内容 |
+| 空文本 | `String variable = new String() `| 创建一个空白字符串对象，不含任何内容 |
 | 已有字符串 | `public String(String original)` | 创建内容相等、引用不同的新字符串对象 |
 | 字符数组 | `new String(chars)` | 读取数组当时的字符内容 |
 | 字节数组 | `new String(bytes, StandardCharsets.UTF_8)` | 按 UTF-8 解码，字符集应与字节的实际编码一致 |
