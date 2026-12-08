@@ -62,18 +62,19 @@ public class ReadingEntry {
         System.out.println(entry.getTitle() + " " + goal.isReached());
     }
 }
+ ```    
 
-class ReadingGoal {     // 定义业务类
-    private ReadingEntry entry;
-    private int targetPages;
+ 以下是业务类接收实体类数据的代码案例：
 
-    ReadingGoal(ReadingEntry entry, int targetPages) {
-        this.entry = entry;
-        this.targetPages = targetPages;
-    }
+ ```java
+public class StudentOperator {          // 定义业务类
 
-    boolean isReached() {
-        return entry.getPagesRead() >= targetPages;
+    // 定义成员变量（相当于类-StudentOperator的属性）。Student是数据类型，即前面定义的实体类。
+    private Student student;        
+    
+
+    public StudentOperator(Student student) {
+        this.student = student;
     }
 }
 ```
