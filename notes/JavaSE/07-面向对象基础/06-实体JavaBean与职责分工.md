@@ -81,6 +81,15 @@ public class StudentOperator {          // 定义业务类
     //左边的是成员属性，对应private Student student，右边是形参变量名，即外部传入的引用。    
         this.student = student;     
     }
+
+    //此处为设计StudentOperator类的方法
+    public void printPass() {
+        if (student.getScore() >= 60) {
+            System.out.println(student.getName() + "学生成绩及格");
+        } else {
+            System.out.println(student.getName() + "学生成绩不及格");
+        }
+    }
 }
 ```
 
