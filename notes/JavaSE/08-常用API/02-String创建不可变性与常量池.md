@@ -36,7 +36,7 @@ String中有许多的创建方法，常见的包括直接创建 + 构造器，�
 
 相同内容的字符串字面量会引用同一个驻留实例。字符串类型的编译期常量表达式也会按值复用驻留实例。但显式调用 `new String(...)` 会创建新对象。
 
-e.g. String s2 = new String("a,b,c")是创建了两个变量
+e.g. String s2 = new String("a,b,c")是创建了两个变量，"a,b,c"是在字符串常量池中，new的新对象放在堆内存中
 
 ```java
 import java.nio.charset.StandardCharsets;
