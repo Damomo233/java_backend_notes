@@ -21,7 +21,7 @@ String中有许多的创建方法，常见的包括直接创建 + 构造器，�
 | 直接双引号 | `String variable = "xxx"` | 直接引用相应字面量,variable 储存的是地址，打印会直接打印字符串内容 |
 | 空文本 | `String variable = new String() ` 仅笔试须知。| 创建一个空白字符串对象，不含任何内容 |
 | 已有字符串 |`String variable = new String("xxx") ` 仅笔试须知。 | 创建内容相等、引用不同的新字符串对象 |
-| 字符数组 | `String variable = new String(char[])` | 把一个个字符组合为字符串 |
+| 字符数组 | `String variable = new String(char[])` | 把字符数组里的字符元素组合为字符串 |
 | 字节数组 | `new String(bytes, StandardCharsets.UTF_8)` | 按 UTF-8 解码，字符集应与字节的实际编码一致 |
 
 空字符串可以调用 `length()`，结果为 0。引用为 `null` 时调用实例方法会抛出 `NullPointerException`。
