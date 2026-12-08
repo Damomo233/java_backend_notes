@@ -36,50 +36,32 @@ String中有许多的创建方法，常见的包括直接创建 + 构造器，�
 
 相同内容的字符串字面量会引用同一个驻留实例。字符串类型的编译期常量表达式也会按值复用驻留实例。但显式调用 `new String(...)` 会创建新对象。
 
-e.g.1 String s2 = new String("a,b,c")是创建了两个变量，"a,b,c"是在字符串常量池中，new的新对象放在堆内存中    String s1 = "a,b,c" System.out.println(s1 == s2)输出的是false因为s2指向的是new出来的新对象。
+e.g.1 
+
+```java
+String s2 = new String("a,b,c")
+String s1 = "a,b,c"
+System.out.println(s1 == s2)        // false
+
+```
+String s2 = new String("a,b,c")是创建了两个变量，"a,b,c"是在字符串常量池中，new的新对象放在堆内存中    String s1 = "a,b,c" System.out.println(s1 == s2)输出的是false因为s2指向的是new出来的新对象。
 
 e.g.2. 
 
-
-
 ```java
-import java.nio.charset.StandardCharsets;
+String s1 = "abc";
+        String s2 = "ab";
+        String s3 = s2 + "c";
+        System.out.println(s1 == s3);       // false
 
-public class StringIdentity {
-    public static void main(String[] args) {
-        String sign = "NorthGate";
-        final String direction = "North";
-        String prefix = "North";
-
-        System.out.println(sign == "NorthGate");
-        System.out.println(sign == direction + "Gate");
-        System.out.println(sign == prefix + "Gate");
-        System.out.println(sign == new String(sign));
-        System.out.println(sign.equals(prefix + "Gate"));
-
-        String original = sign;
-        sign += "-A";
-        System.out.println(original + " / " + sign);
-
-        char[] chars = {'东', '门'};
-        String copied = new String(chars);
-        chars[0] = '西';
-        byte[] bytes = {(byte) 0xE5, (byte) 0x8C, (byte) 0x97};
-        System.out.println(copied + " / " + new String(bytes, StandardCharsets.UTF_8));
-    }
-}
 ```
+由于s3存在变量（不以双引号形式存在的字符串），导致该运算生成的结果放在了常量池外
 
-运行输出如下。
+e.g.3
+```java
+ String s1 = "abc";
+ String s2 = "a" + "b" + "c";       
+ System.out.println(s1 == s2);      // true
 
-```text
-true
-true
-false
-false
-true
-NorthGate / NorthGate-A
-东门 / 北
 ```
-
-`direction` 是由常量表达式初始化的 `final String`，因此 `direction + "Gate"` 仍是编译期常量。带 `final` 的字符串如果通过方法返回值初始化，就不满足这个条件。业务规则需要判断文本内容时，调用 `equals`。
+Java 存在编译优化机制，程序在编译时："a" + "b" + "c" 会直接转成 "abc"，以提高程序的执行性能。因为"
