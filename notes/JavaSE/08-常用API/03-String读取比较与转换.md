@@ -64,35 +64,12 @@ public class StringMethod {
 
 ## 3. 截取、替换与切分示例
 
+split(): 用法和python类似，返回元素值类型为字符串的数组
+
 ```java
-import java.util.Arrays;
-
-public class StringOperations {
-    public static void main(String[] args) {
-        String label = "BIN-207";
-        System.out.println(label.length() + " / " + label.charAt(4));
-        System.out.println(label.substring(0, 3) + " / " + label.substring(4));
-        System.out.println(label.equalsIgnoreCase("bin-207"));
-        System.out.println(label.startsWith("BIN") + " / " + label.contains("20"));
-        System.out.println(label.replace("BIN", "SHELF") + " / " + label);
-
-        String row = "West|12|";
-        System.out.println(Arrays.toString(row.split("\\|")));
-        System.out.println(Arrays.toString(row.split("\\|", -1)));
-    }
-}
+String s1 = "苹果 香蕉 菠萝 西瓜";
+        String[] fruits = s1.split(" ");
 ```
 
-运行输出如下。
-
-```text
-7 / 2
-BIN / 207
-true
-true / true
-SHELF-207 / BIN-207
-[West, 12]
-[West, 12, ]
-```
 
 `split` 的第一个参数是**正则表达式（Regular Expression）**。竖线在正则中有特殊含义，Java 字面量 `"\\|"` 会把 `\|` 传给正则引擎。单参数写法会丢弃末尾空字段。记录最后一列可以为空时，传入 `-1` 保留该字段。
