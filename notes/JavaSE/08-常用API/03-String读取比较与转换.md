@@ -35,6 +35,7 @@ public class StringMethod {
 
         // 方法2：
         char[] chars = s.toCharArray()
+        
     }
 
 }
