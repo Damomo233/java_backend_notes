@@ -54,14 +54,14 @@ public class StringMethod {
 | --- | --- | --- |
 | `s1.equals(s2)` | 逐内容比较并区分大小写 |  |
 | `s1.equalsIgnoreCase(s2)` | 比较时忽略大小写，常用于验证码验证 |  |
-| `toCharArray()` | 把字符串转换成字符数组 `char[]` |  |
-| `substring(begin, end)` | 截取左闭右开区间 `[begin, end)` |  |
+| | |  |
+| `s1.replace(target, replacement)` | 按字面文本将target文本替换成replacement文本。 |  |
 | `substring(begin)` | 从 `begin` 截到末尾 |  |       
 
 
-- `equalsIgnoreCase(other)` 比较时忽略大小写，适合规则明确的字母指令。需要语言环境相关的比较时，需要专门的排序和比较规则。
+
 - `contains(fragment)` 查找连续片段，`startsWith(prefix)` 检查开头。两者都区分大小写。
-- `replace(target, replacement)` 按字面文本替换匹配部分。若后续要使用处理后的文本，应保留返回值。
+- `replace(target, replacement)` 若后续要使用处理后的文本，应保留返回值。
 
 ## 3. 截取、替换与切分示例
 
