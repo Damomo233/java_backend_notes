@@ -64,7 +64,7 @@ public class ReadingEntry {
 }
  ```    
 
- 以下是业务类接收实体类数据的代码案例 此处业务类与Student的关系是组合（Composition），关键词是"has a"：
+ 以下是业务类接收实体类数据的代码案例 此处业务类与Student的关系是组合（Composition），关键词是"has a",实现方式是将其他类的对象引用作为成员变量。
 
  ```java
 public class StudentOperator {          // 定义业务类
@@ -92,6 +92,8 @@ public class StudentOperator {          // 定义业务类
     }
 }
 ```
+
+
 ```java
 public class Test {
     public static void main(String[] args) {        // Test类中的main方法
