@@ -52,11 +52,11 @@ public class StringMethod {
 
 | 方法 | 用途 | 特殊说明 |
 | --- | --- | --- |
-| `s1.equals(s2)` | 逐内容比较并区分大小写 | 空字符串返回 0 |
-| `s1.equalsIgnoreCase(s2)` | 比较时忽略大小写，常用于 | `0 <= i < length()` |
-| `toCharArray()` | 把字符串转换成字符数组 `char[]` | 修改数组后，原文本仍保留 |
-| `substring(begin, end)` | 截取左闭右开区间 `[begin, end)` | `begin == end` 时返回空字符串 |
-| `substring(begin)` | 从 `begin` 截到末尾 | `begin == length()` 时返回空字符串 |       
+| `s1.equals(s2)` | 逐内容比较并区分大小写 |  |
+| `s1.equalsIgnoreCase(s2)` | 比较时忽略大小写，常用于验证码验证 |  |
+| `toCharArray()` | 把字符串转换成字符数组 `char[]` |  |
+| `substring(begin, end)` | 截取左闭右开区间 `[begin, end)` |  |
+| `substring(begin)` | 从 `begin` 截到末尾 |  |       
 
 
 - `equalsIgnoreCase(other)` 比较时忽略大小写，适合规则明确的字母指令。需要语言环境相关的比较时，需要专门的排序和比较规则。
