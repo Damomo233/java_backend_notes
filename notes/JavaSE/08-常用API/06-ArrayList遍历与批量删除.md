@@ -67,46 +67,21 @@ public class ArrayListTest2 {
 删除后继续检查当前索引，因为移入该位置的是下一个候选元素。每轮只有两种进展，保留时递增索引，删除时缩小列表。
 
 ```java
-import java.util.ArrayList;
-import java.util.List;
+// 方式二：从集合的后面倒着遍历并删除
+// [枸杞, Java入门, 宁夏枸杞, 黑枸杞, 人字拖, 特级枸杞]
 
-public class ExpiredLabels {
-    static void removeBackward(ArrayList<String> labels) {
-        for (int i = labels.size() - 1; i >= 0; i--) {
-            if (labels.get(i).contains("过期")) {
-                labels.remove(i);
-            }
-        }
-    }
+for (int i = list.size() - 1; i >= 0; i--) {
+    // 取出当前遍历到的数据
+    String ele = list.get(i);
 
-    static void removeForward(ArrayList<String> labels) {
-        int i = 0;
-        while (i < labels.size()) {
-            if (labels.get(i).contains("过期")) {
-                labels.remove(i);
-            } else {
-                i++;
-            }
-        }
-    }
-
-    public static void main(String[] args) {
-        ArrayList<String> labels = new ArrayList<>(
-                List.of("保留", "过期甲", "过期乙", "归档", "过期甲"));
-        ArrayList<String> copy = new ArrayList<>(labels);
-        removeBackward(labels);
-        removeForward(copy);
-        System.out.println(labels);
-        System.out.println(copy);
+    // 判断这个数据中包含枸杞
+    if (ele.contains("枸杞")) {
+        // 直接从集合中删除该数据
+        list.remove(ele);
     }
 }
+
+System.out.println(list);
 ```
 
-两种方式都删除了相邻项和重复项，保留其余元素的顺序。
-
-```text
-[保留, 归档]
-[保留, 归档]
-```
-
-示例的列表元素均为有效文本。允许 `null` 的列表需要先明确它是否应被删除，再决定是否调用 `contains`。批量执行索引删除时，每次删除都可能移动后续元素。只需要按条件删除时，集合也提供 `removeIf`。增强 `for` 循环内部直接调用列表的结构修改方法，可能导致迭代失效。
+此方法能保证不会漏删符合条件的元素。
