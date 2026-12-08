@@ -52,16 +52,15 @@ public class StringMethod {
 
 | 方法 | 用途 | 特殊说明 |
 | --- | --- | --- |
-| `s1.equals(s2)` | 逐内容比较并区分大小写 |  |
-| `s1.equalsIgnoreCase(s2)` | 比较时忽略大小写，常用于验证码验证 |  |
-| | |  |
-| `s1.replace(target, replacement)` | 按字面文本将target文本替换成replacement文本。 |  |
-| `substring(begin)` | 从 `begin` 截到末尾 |  |       
+| `s1.equals(s2)` | 逐内容比较并区分大小写 | b |
+| `s1.equalsIgnoreCase(s2)` | 比较时忽略大小写，常用于验证码验证 | b |
+| `s1. startsWith(xxx) ` | 检查开头是否是xxx | b，区分大小写 |
+| `s1.replace(target, replacement)` | 按字面文本将target文本替换成replacement文本 | 返回string  |
+| `s1.contains(xxx)` |查找连续片段xxx | b，区分大小写 |       
 
 
 
-- `contains(fragment)` 查找连续片段，`startsWith(prefix)` 检查开头。两者都区分大小写。
-- `replace(target, replacement)` 若后续要使用处理后的文本，应保留返回值。
+
 
 ## 3. 截取、替换与切分示例
 
