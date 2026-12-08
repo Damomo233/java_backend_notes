@@ -16,7 +16,7 @@
 | --- | --- | --- |
 | `s.length()` | 取得字符串元素数量 | 空字符串返回 0 |
 | `s.charAt(i)` | 取得索引 `i` 处的 `char` | `0 <= i < length()` |
-| `toCharArray()` | 取得可单独读写的 `char[]` | 修改数组后，原文本仍保留 |
+| `toCharArray()` | 把字符串转换成字符数组 `char[]` | 修改数组后，原文本仍保留 |
 | `substring(begin, end)` | 截取左闭右开区间 `[begin, end)` | `begin == end` 时返回空字符串 |
 | `substring(begin)` | 从 `begin` 截到末尾 | `begin == length()` 时返回空字符串 |       
 
@@ -26,11 +26,15 @@
 ```java
 public class StringMethod {
     public static void main(String[] args) {
-        
         String s = "Hello World!";
+
+        // 方法1：
         for (int i = 0; i < s.length(); i++) {
             System.out.println(s.charAt(i));
         }
+
+        // 方法2：
+        char[] chars = s.toCharArray()
     }
 
 }
