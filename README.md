@@ -5,14 +5,16 @@
 ## 知识目录
 
 - [JavaSE 笔记索引](notes/JavaSE/README.md)
-- [Day01 · Java 基础入门](notes/JavaSE/README.md#javase-day01)
-- [Day02 · 基本类型、运算符与 Scanner](notes/JavaSE/README.md#javase-day02)
-- [Day03 · 流程控制与 Random](notes/JavaSE/README.md#javase-day03)
-- [Day04 · 数组](notes/JavaSE/README.md#javase-day04)
-- [Day05 · 方法](notes/JavaSE/README.md#javase-day05)
-- [Day06 · 编程案例实战](notes/JavaSE/README.md#javase-day06)
-- [Day07 · 面向对象基础](notes/JavaSE/README.md#javase-day07)
-- [Day08 · 常用 API](notes/JavaSE/README.md#javase-day08)
+- [JavaSE Day01 · Java 基础入门](notes/JavaSE/README.md#javase-day01)
+- [JavaSE Day02 · 二进制、运算符、数据类型、Scanner](notes/JavaSE/README.md#javase-day02)
+- [JavaSE Day03 · 流程控制与 Random](notes/JavaSE/README.md#javase-day03)
+- [JavaSE Day04 · 数组](notes/JavaSE/README.md#javase-day04)
+- [JavaSE Day05 · 方法](notes/JavaSE/README.md#javase-day05)
+- [JavaSE Day06 · 编程案例实战](notes/JavaSE/README.md#javase-day06)
+- [JavaSE Day07 · 面向对象基础](notes/JavaSE/README.md#javase-day07)
+- [JavaSE Day08 · 常用 API](notes/JavaSE/README.md#javase-day08)
+- [JavaSE Day09 · 综合项目实战 ATM](notes/JavaSE/README.md#javase-day09)
+- [JavaSE 基础加强 Day01 · static 继承与单例](notes/JavaSE/README.md#javase-基础加强-day01)
 
 ## 主要学习来源
 
