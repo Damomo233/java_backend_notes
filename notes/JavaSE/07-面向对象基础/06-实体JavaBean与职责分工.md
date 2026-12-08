@@ -18,7 +18,7 @@ get/set方法的快捷创立方法：右键，选择generate - getter and setter
 
 初始化的构造器也可以自动生成：右键，选则generate - constructor, 无参数构造器 - 下方"select none", 有参数构造器 - 选择所有需要用于设置和获取的字段。全部选中：按住shift拖动。    
 
-Javabean的作用就是储存/读取对象数据，不能干别的
+Javabean的作用就是储存/读取对象数据，不能干别的。实际开发长敬场景中数据存储（实体类）和业务开发会分开设计
 
 
 
