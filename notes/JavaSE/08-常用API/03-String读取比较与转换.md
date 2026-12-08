@@ -22,22 +22,7 @@
 
 
 ```java
-import java.util.Arrays;
 
-public class StringOperations {
-    public static void main(String[] args) {
-        String label = "BIN-207";
-        System.out.println(label.length() + " / " + label.charAt(4));
-        System.out.println(label.substring(0, 3) + " / " + label.substring(4));
-        System.out.println(label.equalsIgnoreCase("bin-207"));
-        System.out.println(label.startsWith("BIN") + " / " + label.contains("20"));
-        System.out.println(label.replace("BIN", "SHELF") + " / " + label);
-
-        String row = "West|12|";
-        System.out.println(Arrays.toString(row.split("\\|")));
-        System.out.println(Arrays.toString(row.split("\\|", -1)));
-    }
-}
 ```
 
 ### 1.1 一个字符可能占两个索引
