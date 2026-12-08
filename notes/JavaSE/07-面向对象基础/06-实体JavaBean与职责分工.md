@@ -64,7 +64,7 @@ public class ReadingEntry {
 }
  ```    
 
- 以下是业务类接收实体类数据的代码案例：
+ 以下是业务类接收实体类数据的代码案例 此处业务类与Student的关系是组合（Composition），关键词是"has a"：
 
  ```java
 public class StudentOperator {          // 定义业务类
