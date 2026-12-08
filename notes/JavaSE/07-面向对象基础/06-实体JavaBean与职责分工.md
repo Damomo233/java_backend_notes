@@ -92,5 +92,20 @@ public class StudentOperator {          // 定义业务类
     }
 }
 ```
+```java
+public class Test {
+    public static void main(String[] args) {        // Test类中的main方法
+        // 目标：掌握实体类的书写要求、特点、应用场景
+        Student s1 = new Student();
+        s1.setName("播妞");
+        s1.setScore(99);
+        System.out.println(s1.getName());
+        System.out.println(s1.getScore());
+
+        StudentOperator operator = new StudentOperator(s1);
+        operator.printPass();
+    }
+}
+```
 
 数据流方向： 参数s1 → StudentOperator的有参构造器 → 赋值给this.student，此处.student为StudentOperator类的一个属性，此属性创建于 private Student student
