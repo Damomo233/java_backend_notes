@@ -21,8 +21,19 @@
 | `substring(begin)` | 从 `begin` 截到末尾 | `begin == length()` 时返回空字符串 |       
 
 
+常用写法：
+1. 遍历字符串中的每个字符
 ```java
+public class StringMethod {
+    public static void main(String[] args) {
+        
+        String s = "Hello World!";
+        for (int i = 0; i < s.length(); i++) {
+            System.out.println(s.charAt(i));
+        }
+    }
 
+}
 ```
 
 ### 1.1 一个字符可能占两个索引
