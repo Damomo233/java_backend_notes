@@ -74,7 +74,7 @@ public class StudentOperator {          // 定义业务类
     可类比之前的变量定义：private int age; private String name; private Student student;**/
     private Student student;        
     
-    public StudentOperator(Student student) {       //
+    public StudentOperator(Student student) {       // 类比int age， 前面的Student是数据类型，studnet是变量名
         this.student = student;
     }
 }
