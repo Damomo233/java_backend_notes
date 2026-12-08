@@ -17,7 +17,7 @@
 | `s.length()` | 取得字符串元素数量 | 空字符串返回 0 |
 | `s.charAt(i)` | 取得索引 `i` 处的 `char` | `0 <= i < length()` |
 | `s.toCharArray()` | 把字符串转换成字符数组 `char[]` | 修改数组后，原文本仍保留 |
-| `s.substring(begin, end)` | 截取左闭右开区间 `[begin, end)` | `begin == end` 时返回空字符串 |
+| `s.substring(begin, end)` | 返回值是截取左闭右开区间 `[begin, end)` | `begin == end` 时返回空字符串 |
 | `substring(begin)` | 从 `begin` 截到末尾 | `begin == length()` 时返回空字符串 |       
 
 
