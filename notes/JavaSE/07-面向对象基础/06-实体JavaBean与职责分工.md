@@ -75,7 +75,7 @@ public class StudentOperator {          // 定义业务类
     private Student student;        
     
 
-    // 类比int age， 前面的Student是数据类型，studnet是形参变量名。此处为创建StudentOpertor的有参构造器
+    /** 类比int age， 前面的Student是数据类型，studnet是形参变量名。此处为创建StudentOpertor的有参构造器，说明在创建StudentOperator对象时必须传入student数据类型，不能无参数传入**/
     public StudentOperator(Student student) {  
         
     //左边的是成员属性，对应private Student student，右边是形参变量名，即外部传入的引用。    
