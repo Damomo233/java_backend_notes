@@ -19,8 +19,8 @@ String中有许多的构造器，常见构造器如下
 | 已有数据 | 写法 | 含义 |
 | --- | --- | --- |
 | 代码中的固定文本 | `"北门"` | 直接引用相应字面量 |
-| 空文本 | `public String()` | 得到长度为 0 的文本，后者会创建新对象 |
-| 已有字符串 | `new String(label)` | 创建内容相等、引用不同的新对象，通常直接复用 `label` |
+| 空文本 | `public String()` | 创建一个空白字符串对象，不含任何内容 |
+| 已有字符串 | `public String(String original)` | 创建内容相等、引用不同的新字符串对象 |
 | 字符数组 | `new String(chars)` | 读取数组当时的字符内容 |
 | 字节数组 | `new String(bytes, StandardCharsets.UTF_8)` | 按 UTF-8 解码，字符集应与字节的实际编码一致 |
 
