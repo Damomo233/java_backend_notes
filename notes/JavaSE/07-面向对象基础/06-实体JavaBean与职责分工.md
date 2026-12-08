@@ -93,11 +93,4 @@ public class StudentOperator {          // 定义业务类
 }
 ```
 
-输出如下。
-
-```text
-Ocean Atlas false
-Ocean Atlas true
-```
-
-`ReadingGoal` 的构造器保存了调用方提供的引用。更新 `entry` 的字段后，`isReached()` 从同一个对象重新读取页数。`final` 让目标对象内的 `entry` 字段保持指向同一条记录，记录本身仍可通过 `setPagesRead` 更新。
+数据流方向： 参数s1 → StudentOperator的有参构造器 → 赋值给this.student，此处.student为StudentOperator类的一个属性，此属性创建于 private Student student
