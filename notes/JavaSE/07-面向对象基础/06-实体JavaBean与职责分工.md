@@ -82,7 +82,7 @@ public class StudentOperator {          // 定义业务类
         this.student = student;     
     }
 
-    //此处为设计StudentOperator类的方法
+    //此处为设计StudentOperator类的方法，用于判定学生成绩及格与否。
     public void printPass() {
         if (student.getScore() >= 60) {
             System.out.println(student.getName() + "学生成绩及格");
