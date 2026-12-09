@@ -1,0 +1,57 @@
+# Lecture 3：final、常量与编译期内联
+
+## Learning Objectives
+
+- 分辨 `final` 修饰类、方法、基本类型变量与引用变量的效果。
+- 判断 `static final` 字段是否属于编译期常量。
+- 解释公共常量改值后，旧调用方为什么可能继续使用旧值。
+
+## 1. final 限制什么
+
+| 位置 | 效果 |
+| --- | --- |
+| 类 | 禁止创建子类，例如 `String` |
+| 实例方法 | 子类仍可使用可访问的方法，禁止重写 |
+| 静态方法 | 子类不能用同签名的静态方法隐藏它 |
+| 变量 | 每个变量只能赋值一次，使用前须已赋值 |
+
+局部变量可以先声明，再在互斥分支分别赋值。每条能继续使用该变量的执行路径都必须保证它已赋值且只赋值一次。空白 `final` 实例字段可在实例初始化过程或构造器中赋值，每条正常完成的构造路径都要覆盖。
+
+### 1.1 引用固定，对象仍可变
+
+```java
+public class FinalDemo {
+    public static void main(String[] args) {
+        final int limit = 3;
+        final int[] counts = new int[limit];
+        counts[0] = 7; // 修改数组的元素
+        System.out.println(counts[0]);
+    }
+}
+```
+
+输出 `7`。再次给 `limit` 或 `counts` 赋值会导致编译错误。需要不可变对象时，还要限制对象内部状态的修改以及可变数据的暴露。
+
+## 2. 字段命名与编译期常量
+
+共享的固定值可用 `static final` 字段表示，并按 `MAX_ATTEMPTS` 这样的格式命名。访问权限按调用范围决定。**常量变量（Constant Variable）** 在 Java 语言中有更严格的条件，要求变量有 `final`、类型为基本类型或 `String`，并用**常量表达式**初始化。
+
+```java
+class Limits {
+    static final int MAX_ATTEMPTS = 2 + 1;
+    static final int RUNTIME_LIMIT = Integer.parseInt("3");
+}
+
+public class UseLimits {
+    public static void main(String[] args) {
+        System.out.println(Limits.MAX_ATTEMPTS);
+        System.out.println(Limits.RUNTIME_LIMIT);
+    }
+}
+```
+
+两行都输出 `3`。读取 `MAX_ATTEMPTS` 时，编译器把值写进调用方字节码。初始化 `RUNTIME_LIMIT` 需要调用方法，调用方保留对字段的读取。用 `javap -c UseLimits` 对照可见，第一处直接装入整数，第二处使用 `getstatic`。
+
+### 2.1 分开编译时的影响
+
+把 `MAX_ATTEMPTS` 改为 `4` 只重新编译 `Limits`，早先编译的 `UseLimits` 仍可能输出 `3`。重新编译 `UseLimits` 才会更新其中的常量值。可能独立变化的配置适合通过方法或运行时配置读取。
