@@ -32,47 +32,111 @@ main → 创建 ATM → 进入欢迎菜单
 
 ## 2. 三大类架构
 
-以下独立示例把两个业务入口简化为提示，用来观察菜单循环。输入流结束时，示例也会结束。
+建立account类。
+
+```java
+public class Account {
+    private int cardId;
+    private String userName;
+    private char sex;
+    private String passWord;
+    private double balance;
+    private double limit;
+
+    public int getCardId() {
+        return cardId;
+    }
+
+    public void setCardId(int cardId) {
+        this.cardId = cardId;
+    }
+
+    public double getLimit() {
+        return limit;
+    }
+
+    public void setLimit(double limit) {
+        this.limit = limit;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void setBalance(double balance) {
+        this.balance = balance;
+    }
+
+    public String getPassWord() {
+        return passWord;
+    }
+
+    public void setPassWord(String passWord) {
+        this.passWord = passWord;
+    }
+
+    public char getSex() {
+        return sex;
+    }
+
+    public void setSex(char sex) {
+        this.sex = sex;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
+}    
+```     
+
+建立ATM类。由于ATM要处理批量账号，需构建可动态调整的数组容器ArrayList<ATM>。
 
 ```java
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
-public class MenuDispatch {
-    private static class Console {
-        private final List<String> cardIds = new ArrayList<>();
+public class ATM {
+    private ArrayList<Account> accounts = new ArrayList<>();        // 用arraylist来创建account数组（容器）
+    private Scanner sc = new Scanner(System.in);
 
-        void run(Scanner input) {
-            while (input.hasNext()) {
-                switch (input.next()) {
-                    case "1":
-                        System.out.println(cardIds.isEmpty() ? "请先开户" : "请输入卡号");
-                        break;
-                    case "2":
-                        if (!input.hasNext()) {
-                            return;
-                        }
-                        cardIds.add(input.next());
-                        System.out.println("账户数 " + cardIds.size());
-                        break;
-                    default:
-                        System.out.println("未知选项");
-                }
+
+    /** 启动ATM页面 **/
+    public void start(){
+        while (true) {
+            System.out.println("=======欢迎进入ATM页面==========");
+            System.out.println("1.用户登录");
+            System.out.println("2.用户开户");
+            System.out.println("请选择1或2：");
+            int num = sc.nextInt();
+
+            switch(num){
+                case 1:
+                    break;
+                case 2:
+                    break;
+                default:
+                    System.out.println("没有该操作，请重新选择。");
             }
         }
-    }
 
+
+    }
+}
+``` 
+
+建立Test类，创建ATM对象并启动
+
+```java
+public class Test {
     public static void main(String[] args) {
-        try (Scanner input = new Scanner(System.in)) {
-            new Console().run(input);
-        }
+        ATM atm = new ATM();        // 创建ATM对象
+        atm.start();
     }
 }
 ```
 
-输入 `1 2 00000421 1 8`，依次得到“请先开户”“账户数 1”“请输入卡号”“未知选项”。每个 `break` 结束当前 `switch`，外层 `while` 继续消费下一条命令。完整业务可以把分支中的逻辑替换为方法调用，仍由同一个 ATM 实例持有账户列表。
 
-### 2.1 统一输入的读取单位
-
-这个菜单用 `next()` 读空白分隔的命令，因而 `alpha` 也能进入默认分支。若采用 `nextInt()`，可先用 `hasNextInt()` 判断，并在无效输入时消费该 token。若后续要用 `nextLine()` 读取整行，记得处理数字读取后留在当前行的换行，或统一按行读取后再解析。
