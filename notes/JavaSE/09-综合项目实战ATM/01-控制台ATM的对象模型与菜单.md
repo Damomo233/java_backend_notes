@@ -36,18 +36,18 @@ main → 创建 ATM → 进入欢迎菜单
 
 ```java
 public class Account {
-    private int cardId;
+    private String cardId;
     private String userName;
     private char sex;
     private String passWord;
     private double balance;
     private double limit;
 
-    public int getCardId() {
+    public String getCardId() {
         return cardId;
     }
 
-    public void setCardId(int cardId) {
+    public void setCardId(String cardId) {
         this.cardId = cardId;
     }
 
@@ -84,13 +84,14 @@ public class Account {
     }
 
     public String getUserName() {
-        return userName;
+        return userName + (sex == '女' ? "女士" : "先生");
     }
 
     public void setUserName(String userName) {
         this.userName = userName;
     }
-}    
+}
+
 ```     
 
 建立ATM类。由于ATM要处理批量账号，需构建可动态调整的数组容器ArrayList<ATM>。
