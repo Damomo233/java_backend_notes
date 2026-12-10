@@ -16,6 +16,7 @@
 - [JavaSE Day09 · 综合项目实战 ATM](notes/JavaSE/README.md#javase-day09)
 - [JavaSE 基础加强 Day01 · static 继承与单例](notes/JavaSE/README.md#javase-基础加强-day01)
 - [JavaSE 基础加强 Day02 · 多态抽象类与接口](notes/JavaSE/README.md#javase-基础加强-day02)
+- [JavaSE 基础加强 Day03 · 内部类枚举泛型与常用 API](notes/JavaSE/README.md#javase-基础加强-day03)
 
 ## 主要学习来源
 
