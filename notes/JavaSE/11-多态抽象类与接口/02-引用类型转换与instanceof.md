@@ -10,7 +10,7 @@
 
 **向上转型（Upcasting）/ 自动转换** 将子类型引用赋给父类型变量，例如 `Message message = new ImageMessage();`。这是**隐式**的扩大引用转换。变量可以访问的成员由 `Message` 决定，指向的仍是同一个 `ImageMessage` 对象。
 
-**向下转型（Downcasting）/ 强制转换** 显式请求一个更具体的视角，例如 `ImageMessage image = (ImageMessage) message;`。编译器先检查转换是否允许。运行时，非空对象必须能赋给目标类型，例如目标类的子类对象也符合要求。检查失败会抛出 `ClassCastException`。两个互不相关的普通类之间直接强转，通常在编译时就会被拒绝。  
+**向下转型（Downcasting）/ 强制转换** 显式请求一个更具体的视角，例如 `ImageMessage image = (ImageMessage) message;`。编译器先检查转换是否允许。**运行时**，非空对象必须能赋给目标类型，例如目标类的子类对象也符合要求。检查失败会抛出 `ClassCastException`。两个互不相关的普通类之间直接强转，通常在编译时就会被拒绝。  
 快捷键：var1属于Super class时， SubClass var2 = var1会报。alt + enter, 快速变成SubClass var2 = (Subcalss)var1
 
 ## 2. 在专有操作前检查类型
