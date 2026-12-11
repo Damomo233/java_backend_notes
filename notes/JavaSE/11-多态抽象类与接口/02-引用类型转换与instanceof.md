@@ -15,7 +15,7 @@
 
 ## 2. 在专有操作前检查类型      
 
-语法为var instanceof xxxclass
+语法为var instanceof xxxclass，判断var是否属于xxxclass 或者它的子类，如果是，则返回为true
 
 
 
