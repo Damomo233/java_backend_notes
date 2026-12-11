@@ -17,6 +17,7 @@
 - [JavaSE 基础加强 Day01 · static 继承与单例](notes/JavaSE/README.md#javase-基础加强-day01)
 - [JavaSE 基础加强 Day02 · 多态抽象类与接口](notes/JavaSE/README.md#javase-基础加强-day02)
 - [JavaSE 基础加强 Day03 · 内部类枚举泛型与常用 API](notes/JavaSE/README.md#javase-基础加强-day03)
+- [JavaSE 基础加强 Day04 · 常用 API 时间与 Lambda](notes/JavaSE/README.md#javase-基础加强-day04)
 
 ## 主要学习来源
 

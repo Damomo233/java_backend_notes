@@ -1,0 +1,60 @@
+# Lecture 7：DateTimeFormatter、Period 与 Duration
+
+## Learning Objectives
+
+- 用 `DateTimeFormatter` 严格地解析日期，并将日期时间格式化成约定的文本。
+- 选择日历间隔或经过时间，读懂间隔的字段和总量。
+
+## Prerequisites
+
+了解 `LocalDate`、`LocalDateTime` 和 `ZonedDateTime`。
+
+## 1. 日期文本的格式化和解析
+
+`DateTimeFormatter` 不可变且可安全共享。`formatter.format(value)` 将时间值写成文本。解析时，通过 `LocalDate.parse(text, formatter)` 或 `LocalDateTime.parse(text, formatter)` 选择需要的结果类型。解析失败会抛出 `DateTimeParseException`。
+
+| 写法 | 含义 |
+| --- | --- |
+| `uuuu` | ISO 年份，适用于无纪元字段的严格解析 |
+| `yyyy` | 纪元内年份，严格解析时要留意纪元字段 |
+| `MM` / `mm` | 月份 / 分钟 |
+| `HH` / `hh` | 24 小时制 / 12 小时制，后者通常与 `a` 配合 |
+
+`ofPattern(...)` 默认采用 `SMART` 解析。例如 `2025-02-29` 可能被调整到 `2025-02-28`。使用 `withResolverStyle(ResolverStyle.STRICT)` 可以直接拒绝这个输入。在 ISO 格式可满足需求时，也可以使用 `DateTimeFormatter.ISO_LOCAL_DATE` 等预定义格式器。
+
+## 2. Period 和 Duration 的单位
+
+| 类型 | 衡量的内容 | 常用读取方式 |
+| --- | --- | --- |
+| `Period.between(startDate, endDate)` | 年、月、日组成的日历间隔 | `getYears()`、`getMonths()`、`getDays()` |
+| `Duration.between(start, end)` | 由秒和纳秒组成的经过时间 | `toHours()`、`toMinutes()`、`getSeconds()`、`toMillis()` |
+
+`Period.getDays()` 读取年、月部分之外的日字段。需要两个 `LocalDate` 之间的总日数时，可以用 `ChronoUnit.DAYS.between`。`Duration.toMinutes()` 返回整个间隔中的分钟数，省去不足一分钟的部分。跨时区或夏令时比较实际经过多久时，传入带时区的时间或 `Instant`。如果以 `LocalDateTime` 计算，结果依据本地时钟字段。结束早于开始时可以得到负间隔。
+
+```java
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.Period;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.ResolverStyle;
+
+public class DateIntervals {
+    public static void main(String[] args) {
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("uuuu/MM/dd")
+                .withResolverStyle(ResolverStyle.STRICT);
+        LocalDate day = LocalDate.parse("2024/03/09", format);
+        ZoneId zone = ZoneId.of("America/New_York");
+        ZonedDateTime start = day.atTime(12, 0).atZone(zone);
+        ZonedDateTime nextDay = start.plus(Period.ofDays(1));
+
+        System.out.println(format.format(nextDay.toLocalDate()));
+        System.out.println(nextDay.toLocalTime());
+        System.out.println(Duration.between(start, nextDay).toHours());
+        System.out.println(start.plus(Duration.ofDays(1)).toLocalTime());
+    }
+}
+```
+
+输出 `2024/03/10`、`12:00`、`23`、`13:00`。当地时钟拨快一小时后，增加一个日历日仍是次日中午，实际只经过 23 小时。增加 `Duration.ofDays(1)` 固定前进 24 小时，到达次日 `13:00`。

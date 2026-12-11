@@ -1,0 +1,58 @@
+# Lecture 5：LocalDate、LocalTime 与 LocalDateTime
+
+## Learning Objectives
+
+- 按业务需要选择纯日期、纯时间或本地日期时间。
+- 使用 `with`、`plus` 和 `minus` 调整值，并处理月末和跨午夜边界。
+
+## Prerequisites
+
+了解日期字段、对象方法以及 `Calendar` 的日历调整。
+
+## 1. 根据字段选择类型
+
+| 类型 | 保存的内容 | 常见用途 |
+| --- | --- | --- |
+| `LocalDate` | 年、月、日 | 生日、账单日 |
+| `LocalTime` | 时、分、秒和纳秒 | 每天的营业时间 |
+| `LocalDateTime` | 日期与时间字段 | 尚未指定时区的本地预约 |
+
+三种类型都可以用 `now()` 读取按系统默认时区解释的当前值，用 `of(...)` 从明确字段创建。它们不记录时区或 UTC 偏移。把一个 `LocalDateTime` 转成全球时间线上的时刻，需要指定时区或偏移。
+
+读取日期字段时，`getMonthValue()` 返回 `1` 到 `12`，`getDayOfWeek()` 返回枚举 `DayOfWeek`。读取时间字段时，`getHour()` 返回 `0` 到 `23`，`getNano()` 返回当前秒内的纳秒数。
+
+## 2. 不可变的替换和调整
+
+`withXxx` 设置指定字段，例如 `withYear(2026)`。`plusXxx` 和 `minusXxx` 根据原值计算相对变化。方法返回结果，原对象保留原来的值。若需要更新变量，用 `date = date.plusDays(1)` 接住结果。
+
+```java
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+
+public class LocalAppointment {
+    public static void main(String[] args) {
+        LocalDate billingDate = LocalDate.of(2024, 1, 31);
+        LocalTime closingTime = LocalTime.of(23, 45);
+        LocalDateTime closing = LocalDateTime.of(billingDate, closingTime);
+
+        System.out.println(billingDate.plusMonths(1));
+        System.out.println(billingDate);
+        System.out.println(closingTime.plusMinutes(30));
+        System.out.println(closing.plusMinutes(30));
+    }
+}
+```
+
+| 操作 | 输出 | 原因 |
+| --- | --- | --- |
+| 日期加一个月 | `2024-02-29` | 闰年二月的最后一天 |
+| 再打印原日期 | `2024-01-31` | 原日期未改变 |
+| 纯时间加 30 分钟 | `00:15` | 跨午夜时按一天循环 |
+| 日期时间加 30 分钟 | `2024-02-01T00:15` | 时间进位推动日期更新 |
+
+`LocalDate.of(2025, 2, 29)` 会抛出 `DateTimeException`。创建时必须给出有效日期，某些调整方法则会按自身规则把目标日期修正到该月的最后一天。
+
+## 3. 拆分和比较
+
+`dateTime.toLocalDate()` 与 `dateTime.toLocalTime()` 分别取出日期和时间。`date.atTime(time)` 可将两者组合。使用 `equals` 比较值，并用 `isBefore`、`isAfter` 判断先后。比较同一类型的两个相等值时，`isBefore` 和 `isAfter` 均为 `false`，闭区间比较应明确处理相等。
