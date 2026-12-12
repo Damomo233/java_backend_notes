@@ -17,6 +17,32 @@
 
 局部变量可以先声明，再在互斥分支分别赋值。每条能继续使用该变量的执行路径都必须保证它已赋值且只赋值一次。空白 `final` 实例字段可在实例初始化过程或构造器中赋值，每条正常完成的构造路径都要覆盖。
 
+// 1、final修饰类，类不能被继承
+```java
+
+final class A{}
+//class B extends A{}
+```     
+
+       
+// 2、final修饰方法，方法不能被重写
+```java
+class C{
+    public final void test(){
+    }
+}
+class D extends C{
+//    @Override
+//    public void test() {
+//
+//    }
+}
+```    
+
+
+
+
+
 ### 1.1 引用固定，对象仍可变
 
 ```java
