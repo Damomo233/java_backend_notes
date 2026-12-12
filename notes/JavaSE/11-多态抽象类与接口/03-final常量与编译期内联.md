@@ -52,11 +52,6 @@ final int[] arr = {11, 22, 33};
 // arr = null; // 第二次赋值，出错了
 arr[1] = 222;
 
-// schoolName = "白马"; // 第二次赋值，出错了
-Test t = new Test();
-// t.name = "孙悟空";// 第二次赋值，出错了
-
-
 public static void buy(final double z){     // 局部变量
 // z = 0.1;// 第二次赋值，出错了
 }
@@ -69,7 +64,9 @@ class A{
     public static final String fruits1 = "苹果";    // 静态成员变量(类变量)
     //main方法里 fruits1 = "香蕉"会报错;
 
-    private final String fruits2 = "西瓜"; // 此用法没有意义
+    private final String fruits2 = "西瓜"; // 实例变量，此用法没有意义，实际开发中一般不会给实例变量加final修饰
+    A a = new A();
+   // a.fruits2 = "菠萝"  会报错
 
 }
 
