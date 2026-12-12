@@ -57,7 +57,7 @@ Test t = new Test();
 // t.name = "孙悟空";// 第二次赋值，出错了
 }
 
-public static void buy(final double z){
+public static void buy(final double z){     //局部变量
 // z = 0.1;// 第二次赋值，出错了
 }
 }
