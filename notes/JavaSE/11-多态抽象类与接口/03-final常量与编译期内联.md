@@ -63,7 +63,7 @@ public static void buy(final double z){     // 局部变量
 
 ```     
 成员变量        
-
+p.s. 实际开发中，类变量全部字母大写 + 搭配下划线
 ```java
 class A{
     public static final String fruits1 = "苹果";    // 静态成员变量(类变量)
