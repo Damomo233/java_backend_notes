@@ -38,8 +38,30 @@ class D extends C{
 //    }
 }
 ```    
+// 3、final可以修饰变量总规则：有且仅能赋值一次。变量分为1. 局部变量  2.成员变量，包括(2.1. 静态成员变量, 2.2. 实例成员变量)    
 
+```java        
+final int a;        
+a = 12;
+// a = 13; // 第二次赋值，出错了
 
+final double r = 3.14;
+// r = 0.1; // 第二次赋值，出错了
+
+final int[] arr = {11, 22, 33};
+// arr = null; // 第二次赋值，出错了
+arr[1] = 222;
+
+// schoolName = "白马"; // 第二次赋值，出错了
+Test t = new Test();
+// t.name = "孙悟空";// 第二次赋值，出错了
+}
+
+public static void buy(final double z){
+// z = 0.1;// 第二次赋值，出错了
+}
+}
+```
 
 
 
