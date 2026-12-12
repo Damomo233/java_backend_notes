@@ -61,6 +61,18 @@ public static void buy(final double z){     // 局部变量
 // z = 0.1;// 第二次赋值，出错了
 }
 
+```     
+成员变量        
+
+```java
+class A{
+    public static final String fruits1 = "苹果";    // 静态成员变量(类变量)
+    //main方法里 fruits1 = "香蕉"会报错;
+
+    private final String fruits2 = "西瓜"; // 此用法没有意义
+
+}
+
 ```
 
 
