@@ -98,7 +98,7 @@ public class FinalDemo {
 
 ## 2. 字段命名与编译期常量
 
-共享的固定值可用 `static final` 字段表示，并按 `MAX_ATTEMPTS` 这样的格式命名。访问权限按调用范围决定。**常量变量（Constant Variable）** 在 Java 语言中有更严格的条件，要求变量有 `final`、类型为基本类型或 `String`，并用**常量表达式**初始化。
+常量：使用 `static final`修饰的成员变量 字段表示，并按 `MAX_ATTEMPTS` 这样的格式命名。访问权限按调用范围决定。**常量变量（Constant Variable）** 在 Java 语言中有更严格的条件，要求变量有 `final`、类型为基本类型或 `String`，并用**常量表达式**初始化。
 
 ```java
 class Limits {
