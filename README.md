@@ -19,6 +19,7 @@
 - [JavaSE 基础加强 Day03 · 内部类枚举泛型与常用 API](notes/JavaSE/README.md#javase-基础加强-day03)
 - [JavaSE 基础加强 Day04 · 常用 API 时间与 Lambda](notes/JavaSE/README.md#javase-基础加强-day04)
 - [JavaSE 基础加强 Day04 综合项目拓展 · 医院管理系统](notes/JavaSE/README.md#javase-基础加强-day04-综合项目拓展)
+- [JavaSE 基础加强 Day05 · 算法正则与异常](notes/JavaSE/README.md#javase-基础加强-day05)
 
 ## 主要学习来源
 
