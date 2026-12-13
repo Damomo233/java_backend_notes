@@ -15,7 +15,8 @@
 
 ## 2. 在专有操作前检查类型      
 
-语法为var instanceof xxxclass，判断var是否属于xxxclass 或者它的子类，如果是，则返回为true
+语法为var instanceof xxxclass，判断var是否属于xxxclass 或者它的子类，如果是，则返回为true       
+具体判断的话画一个计算机内存示意图会清晰很多。如果某变量指向的实例对象是子类，但同时继承A类，那么该变量的instanceof判定既能通过A又能通过B
 
 
 
