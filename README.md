@@ -20,6 +20,7 @@
 - [JavaSE 基础加强 Day04 · 常用 API 时间与 Lambda](notes/JavaSE/README.md#javase-基础加强-day04)
 - [JavaSE 基础加强 Day04 综合项目拓展 · 医院管理系统](notes/JavaSE/README.md#javase-基础加强-day04-综合项目拓展)
 - [JavaSE 基础加强 Day05 · 算法正则与异常](notes/JavaSE/README.md#javase-基础加强-day05)
+- [JavaSE 基础加强 Day06 · 集合一](notes/JavaSE/README.md#javase-基础加强-day06)
 
 ## 主要学习来源
 
