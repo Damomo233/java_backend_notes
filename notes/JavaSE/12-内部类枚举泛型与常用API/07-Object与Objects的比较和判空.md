@@ -34,7 +34,7 @@ Animal a1 = new Animal("Cat", 8);
 
 ## 2. 为值对象定义相等规则
 
-equals(objectB): 判断两个对象**引用地址**是否相等
+equals(objectB): 判断两个对象**引用地址**是否相等。
 ```java
 Animal a1 = new Animal("Cat", 8);
 Animal a2 = new Animal("Dog", 8);
@@ -42,8 +42,7 @@ System.out.println(a1.equals(a2))
 
 
 ```
-
-对两个引用使用 `==`，比较的是**引用身份**，即它们是否指向同一个对象，或是否都为 `null`。`Object.equals` 的默认行为也是比较身份。若类需要按字段比较，重写 `equals(Object)`，由类定义哪些字段共同决定相等。
+对两个引用使用 `==`，同样比较的是**引用身份**，即它们是否指向同一个对象，或是否都为 `null`。`Object.equals` 的默认行为也是比较身份。若类需要按字段比较，重写 `equals(Object)`，由类定义哪些字段共同决定相等。
 
 ```java
 import java.util.Objects;
