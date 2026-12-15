@@ -33,7 +33,7 @@ public class JoinDemo {
             }
             text.append(values[i]);
         }
-        return text.append(']').toString();
+        return text.append(']').toString();     // [-1,5]
     }
 
     static String withJoiner(int[] values) {
