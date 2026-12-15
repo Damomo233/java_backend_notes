@@ -26,7 +26,7 @@ public class JoinDemo {
         if (values == null) {
             return null;
         }
-        StringBuilder text = new StringBuilder("[");        // 构建StringBuilder对象
+        StringBuilder text = new StringBuilder("[");    // 构建StringBuilder对象，括号里表示text变量里已经装好"["
         for (int i = 0; i < values.length; i++) {
             if (i > 0) {
                 text.append(", ");
