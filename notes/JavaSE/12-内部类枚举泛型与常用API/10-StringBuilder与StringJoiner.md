@@ -23,7 +23,7 @@ import java.util.StringJoiner;
 
 public class JoinDemo {
     static String withBuilder(int[] values) {
-        if (values == null) {
+        if (values == null) {       // 必须判定传入数组非空
             return null;
         }
         StringBuilder text = new StringBuilder("[");    // 构建StringBuilder对象，括号里表示text变量里已经装好"["
