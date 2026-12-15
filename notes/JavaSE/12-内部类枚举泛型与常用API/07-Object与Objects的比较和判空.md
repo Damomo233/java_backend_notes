@@ -101,7 +101,7 @@ public class EqualityDemo {
 
 | 写法 | 行为 |
 |---|---|
-| `Objects.equals(a, b)` | 两引用相同则为真，其余情况在 `a` 非空时调用 `a.equals(b)` |
+| `Objects.equals(a, b)` | 两引用相同则为真，其余情况在 `a` 非空时调用 `a.equals(b)` 。不会出现空指针异常|
 | `Objects.isNull(a)` | 等价于 `a == null` |
 | `Objects.nonNull(a)` | 等价于 `a != null` |
 
