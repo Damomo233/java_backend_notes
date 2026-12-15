@@ -63,14 +63,18 @@ public class EqualityDemo {
 
         @Override
         public boolean equals(Object other) {
-            if (this == other) {
+            if (this == other) {        // 1、判断两个对象是否地址一样，一样直接返回true.
                 return true;
             }
-            if (other == null || getClass() != other.getClass()) {
+
+            // 2、判断o是null直接返回false, 或者比较者的类型与被比较者的类型不一样，返回false
+            if (other == null || this.getClass() != other.getClass()) {      // getclass也是object提供的方法
                 return false;
             }
-            BookKey key = (BookKey) other;
-            return edition == key.edition && Objects.equals(title, key.title);
+
+            // 3、o不是null，且o一定是相同类型的对象。就开始比较内容了
+            BookKey key = (BookKey) other;      // 先把object转成相同类
+            return this.edition == key.edition && Objects.equals(title, key.title);
         }
 
         @Override
