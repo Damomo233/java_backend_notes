@@ -40,7 +40,7 @@ public class JoinDemo {
         if (values == null) {
             return null;
         }
-        StringJoiner text = new StringJoiner(", ", "[", "]"); StringJoiner(间隔符：a，前缀：b，后缀：c)
+        StringJoiner text = new StringJoiner(", ", "[", "]"); //StringJoiner(间隔符：a，前缀：b，后缀：c)
         for (int value : values) {
             text.add(Integer.toString(value));      // 添加方法是add(),不是append（）
         }
