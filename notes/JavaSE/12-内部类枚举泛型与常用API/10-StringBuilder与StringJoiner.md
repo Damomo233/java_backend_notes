@@ -26,7 +26,7 @@ public class JoinDemo {
         if (values == null) {
             return null;
         }
-        StringBuilder text = new StringBuilder("[");
+        StringBuilder text = new StringBuilder("[");        // 构建StringBuilder对象
         for (int i = 0; i < values.length; i++) {
             if (i > 0) {
                 text.append(", ");
