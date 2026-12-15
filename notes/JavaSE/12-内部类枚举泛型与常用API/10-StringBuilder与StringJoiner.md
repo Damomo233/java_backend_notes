@@ -74,7 +74,7 @@ public class JoinDemo {
 |---|---|
 | 自由追加、插入或反转 | `StringBuilder` |
 | 多个元素使用统一分隔符 | `StringJoiner` |
-| 共享同一可变字符序列且需要方法级同步（线程安全的） | `StringBuffer` |
+| 共享同一可变字符序列且需要方法级同步（线程安全的），和StringBuilder用法一样 | `StringBuffer` |
 | 输出少量已知片段 | `String` 的 `+` |
 
 `StringBuilder` 不提供线程同步。`StringBuffer` 的单次方法调用提供同步，多个调用组成的操作如果要求原子性，仍需协调。
