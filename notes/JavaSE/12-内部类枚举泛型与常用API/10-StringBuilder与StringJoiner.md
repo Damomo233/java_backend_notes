@@ -73,7 +73,7 @@ public class JoinDemo {
 | 需求 | 适合的工具 |
 |---|---|
 | 自由追加、插入或反转 | `StringBuilder` |
-| 多个元素使用统一分隔符 | `StringJoiner` |
+| 多个元素使用统一分隔符，需要简洁代码 | `StringJoiner` |
 | 共享同一可变字符序列且需要方法级同步（线程安全的），和StringBuilder用法一样 | `StringBuffer` |
 | 输出少量已知片段 | `String` 的 `+` |
 
