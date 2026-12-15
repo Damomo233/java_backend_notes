@@ -41,7 +41,7 @@ Animal a2 = new Animal("Dog", 8);
 System.out.println(a1.equals(a2))   // false
 
 ```
-若类需要按字段比较，重写 `equals(Object)`，由类定义哪些字段共同决定相等。
+若类需要按字段比较，重写 `equals(Object)`，由类定义哪些字段共同决定相等。快捷方法是在类中输入 eq +enter，一直按回车即可。
 
 ```java
 import java.util.Objects;
