@@ -14,7 +14,7 @@
 
 `Object` 是 Java 类继承体系的根类。`toString()` 产生对象的字符串表示。默认结果形如 `包名.类名@十六进制哈希值`。用 `println` 输出普通非空对象时，会使用对象的 `toString()`，因此可重写它来显示排查问题时需要的字段。
 
-快捷方式：在类中快速创建toString方法来打印实例所有的字段信息，可右键 → generate → toString，或直接些tos + enter
+快捷方式：在类中快速创建toString方法来打印实例所有的字段信息，可右键 → generate → toString，或直接些toS + enter
 ```java
  @Override
     public String toString() {
