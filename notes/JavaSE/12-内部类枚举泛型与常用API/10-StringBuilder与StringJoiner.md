@@ -66,7 +66,7 @@ public class JoinDemo {
 | `new int[0]` | 字符串 `"[]"` |
 | `new int[]{7}` | 字符串 `"[7]"` |
 
-未添加元素时，带前后缀的 `StringJoiner` 返回前缀与后缀的组合。可以用 `setEmptyValue` 自定义该输出。把 `null` 传给 `StringJoiner.add` 会加入字符序列 `"null"`。如果缺失元素需要跳过，应在调用 `add` 前筛选。
+
 
 ## 3. 选择拼接工具
 
