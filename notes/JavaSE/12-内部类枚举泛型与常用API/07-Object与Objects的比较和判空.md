@@ -96,9 +96,6 @@ public class EqualityDemo {
 
 输出依次为 `BookKey[Java, 2]`、`false`、`true`、`true`。两个对象来自不同的 `new`，字段值相同，所以身份比较和字段比较给出不同结果。
 
-### 2.1 equals 与 hashCode 的契约
-
-`equals` 应满足自反、对称、传递与一致性，非空对象与 `null` 比较应返回 `false`。两个对象相等时必须有相同的哈希值。不同对象可能产生相同哈希值，因此判断相等仍需 `equals`。同一组字段同时参与 `equals` 和 `hashCode`，并避免在对象作为哈希键期间修改这些字段。
 
 ## 3. Objects 提供空值友好的静态方法
 
