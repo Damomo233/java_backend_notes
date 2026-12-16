@@ -22,6 +22,7 @@
 - [JavaSE 基础加强 Day05 · 算法正则与异常](notes/JavaSE/README.md#javase-基础加强-day05)
 - [JavaSE 基础加强 Day06 · 集合一](notes/JavaSE/README.md#javase-基础加强-day06)
 - [JavaSE 基础加强 Day07 · 期中综合练习](notes/JavaSE/README.md#javase-基础加强-day07)
+- [JavaSE 基础加强 Day07 集合二与 Stream](notes/JavaSE/README.md#javase-基础加强-day07-集合二与-stream)
 
 ## 主要学习来源
 
