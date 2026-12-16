@@ -80,3 +80,16 @@ Runtime是单例类，对外只需提供一个对象表示运行环境。`Runtim
 ## 4. 启动和管理子进程
 
 `Runtime.exec(...)` 启动外部程序并返回一个 `Process` 对象。命令和参数可以分别传给 `ProcessBuilder`，例如 `new ProcessBuilder("java", "-version").inheritIO().start()`。`inheritIO()` 让子进程沿用当前控制台的输入输出。可通过 `process.waitFor()` 等待结束并取得退出码。`process.destroy()` 请求结束该进程，可以用 `isAlive()` 检查它是否仍在运行。
+
+```java
+Runtime r = Runtime.getRuntime();
+// 5、public long freeMemory() 返回Java虚拟机中的可用内存量
+System.out.println(r.freeMemory()/1024.0/1024.0 + "MB");
+
+// 6、public Process exec(String command) 启动某个程序，并返回代表该程序的对象。
+// r.exec("D:\\soft\\XMind\\XMind.exe");
+Process p = r.exec("QQ");    // → 已在环境中配置好
+Thread.sleep(5000); // 让程序在这里暂停5s后继续往下走！！
+p.destroy(); // 销毁！关闭程序！
+
+```
