@@ -91,5 +91,4 @@ System.out.println(r.freeMemory()/1024.0/1024.0 + "MB");
 Process p = r.exec("QQ");    // → 已在环境中配置好
 Thread.sleep(5000); // 让程序在这里暂停5s后继续往下走！！
 p.destroy(); // 销毁！关闭程序！
-
 ```
