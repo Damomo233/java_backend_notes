@@ -30,7 +30,7 @@
 
 - `System.currentTimeMillis()` 返回自 Unix 纪元（`1970-01-01T00:00:00Z`）起的毫秒数，可作为时间戳使用。系统时钟校准可能影响两次读数的差值。
 - `System.nanoTime()` 的起点由 JVM 定义。用两次读数相减测经过时间，得到纳秒单位的差值。
-- `System.exit(status)` 结束当前 JVM，约定 `0` 表示正常终止，非零状态表示异常终止。业务方法需要提前结束时，可考虑 `return` 或异常。
+- `System.exit(status)` 结束当前 JVM，约定 `0` 表示正常终止，非零状态表示异常终止。业务方法需要提前结束时，可考虑 `return` 或异常。日常开发不要使用。
 
 ```java
 public class SystemAndMathDemo {
