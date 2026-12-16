@@ -67,7 +67,7 @@ public class SystemAndMathDemo {
 
 ## 3. Runtime 读取 JVM 资源
 
-`Runtime.getRuntime()` 返回与当前 Java 应用关联的运行时对象。下表中的堆大小单位均为字节。
+Runtime是单例类，对外只需提供一个对象表示运行环境。`Runtime.getRuntime()` 返回与当前 Java 应用关联的运行时对象。下表中的堆大小单位均为字节。
 
 | 方法 | 如何读数 |
 | --- | --- |
