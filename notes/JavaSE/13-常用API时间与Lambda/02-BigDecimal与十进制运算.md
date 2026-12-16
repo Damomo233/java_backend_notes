@@ -20,6 +20,8 @@
 | `double` | `BigDecimal.valueOf(0.1)` | 按 `Double.toString` 生成的十进制文本构造 |
 | 要观察 `double` 的实际数值 | `new BigDecimal(0.1)` | 精确展开已存储的二进制浮点值，结果带较长小数尾部 |
 
+实际开发常用BigDecimal a1 = BigDecimal.valueOf(double a)，这里的作用就是将 double 类型的数值转换为对应的 BigDecimal 对象。
+
 `BigDecimal.valueOf(0.1 + 0.2)` 接收的是已经计算好的 `double`，因而保留 `0.30000000000000004`。需要十进制计算时，应先构造各操作数，再调用 `add` 等方法。
 
 ## 2. 四则运算与舍入
