@@ -29,6 +29,8 @@
 `add`、`subtract`、`multiply` 分别计算加、减、乘。`divide(divisor)` 要求商有有限的十进制表示，否则抛出 `ArithmeticException`。需要给出固定的小数位数时，调用 `divide(divisor被除数, scale精确几位, roundingMode舍入模式)`。除数为零时也会抛出 `ArithmeticException`。
 快捷键： 不知道roundingmode怎么写就按ctrl + alt + space
 
+
+
 ```java
 import java.math.BigDecimal;
 import java.math.RoundingMode;
