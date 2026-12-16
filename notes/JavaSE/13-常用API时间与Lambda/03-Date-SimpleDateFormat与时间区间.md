@@ -11,7 +11,7 @@
 
 ## 1. Date 表示时间线上的一个时刻
 
-`Date` 以毫秒精度表示一个时刻。`new Date()` 捕获构造时的当前时间，`new Date(millis)` 将给定时间戳封装成对象，`getTime()` 取出其中的时间戳。`setTime(millis)` 会改变当前对象。
+`Date` 以毫秒精度表示一个时刻。`new Date()` 捕获构造时的当前时间，`new Date(millis)` 将给定时间戳封装成对象，`getTime()` 取出其中的时间戳(以毫秒计)。`setTime(millis)` 会改变当前对象。
 
 `new Date(0)` 表示 `1970-01-01T00:00:00Z`。同一个对象在不同时区可显示为不同的本地日期和时间。比较两个 `Date` 时，可以使用 `before`、`after`、`compareTo` 或比较毫秒值。
 
