@@ -23,6 +23,7 @@
 - [JavaSE 基础加强 Day06 · 集合一](notes/JavaSE/README.md#javase-基础加强-day06)
 - [JavaSE 基础加强 Day07 · 期中综合练习](notes/JavaSE/README.md#javase-基础加强-day07)
 - [JavaSE 基础加强 Day07 集合二与 Stream](notes/JavaSE/README.md#javase-基础加强-day07-集合二与-stream)
+- [JavaSE 基础加强 Day08 · File 递归与 IO 一](notes/JavaSE/README.md#javase-基础加强-day08)
 
 ## 主要学习来源
 

@@ -1,0 +1,59 @@
+# Lecture 1：File 对象、路径与文件信息
+
+## Learning Objectives
+
+- 用绝对路径、相对路径和父子路径构造 `File`。
+- 识别文件是否存在、是不是普通文件，以及元数据查询的返回值。
+
+## Prerequisites
+
+了解字符串转义、构造器和对象方法。
+
+## 1. File 表示文件系统中的路径
+
+**File** 是 `java.io` 中用于表示文件或目录路径的类。构造对象时，路径可以尚未存在。创建磁盘文件必须进一步调用 `createNewFile()` 等方法，需要读写内容时则打开对应的流。
+
+| 构造方式 | 示例 | 适用场景 |
+| --- | --- | --- |
+| 单个路径字符串 | `new File("data/report.txt")` | 已得到完整的路径字符串 |
+| 父路径字符串和子名称 | `new File("data", "report.txt")` | 父目录和文件名单独传入 |
+| 父目录对象和子名称 | `new File(directory, "report.txt")` | 已持有父目录对象 |
+
+### 1.1 绝对路径与工作目录
+
+Windows 下的 `D:/data/report.txt` 从盘符根目录开始，`D:report.txt` 则没有指定从 D 盘根目录开始。Unix 类系统通常以 `/` 开头表示绝对路径。在 Java 字符串中写 Windows 反斜杠时需要转义，例如 `"D:\\data\\report.txt"`。组合目录和子名称时可让构造器处理分隔符。
+
+相对路径通常从 JVM 启动时使用的**工作目录（Working Directory）**解析。IDE 的运行配置、终端当前目录和测试启动目录可能各不相同。遇到找不到文件时，可以先打印 `getAbsolutePath()` 看程序实际在找哪里。
+
+## 2. 检查类型，再读取元数据
+
+```java
+import java.io.File;
+import java.time.Instant;
+
+class FileInfo {
+    public static void main(String[] args) {
+        File file = new File(new File(args[0]), args[1]);
+        System.out.println(file.getPath());
+        System.out.println(file.getAbsolutePath());
+        if (file.isFile()) {
+            System.out.println(file.getName() + " " + file.length() + " bytes");
+            System.out.println(Instant.ofEpochMilli(file.lastModified()));
+        } else {
+            System.out.println(file.isDirectory() ? "directory" : "missing or other");
+        }
+    }
+}
+```
+
+执行时依次传入父目录和测试文件名。若文件内容是 ASCII 的 `abc`，没有行末换行，则大小字段为 `3 bytes`。最后一行是修改时间，取决于文件系统。
+
+| 方法 | 结果与边界 |
+| --- | --- |
+| `exists()`、`isFile()`、`isDirectory()` | 分别检查路径是否存在、是否为普通文件、是否为目录 |
+| `getName()`、`getPath()` | 返回末级名称和对象表示的路径 |
+| `getAbsolutePath()` | 得到绝对路径字符串，仍可能保留 `..`，也无需路径存在 |
+| `length()` | 文件长度以字节为单位，路径不存在也可能返回 0。目录长度的返回值无可移植含义 |
+| `lastModified()` | 返回自 Unix 纪元起的毫秒数。路径不存在或查询发生 I/O 错误时返回 0 |
+
+**常见错误**是把 `length() == 0` 当作文件不存在的依据。空文件也有零字节。检查与后续操作之间，文件状态仍可能发生变化，最终以实际打开或读取的结果为准。
