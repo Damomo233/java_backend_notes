@@ -55,22 +55,14 @@ LocalDate ld = LocalDate.now(); // 年 月 日
 `withXxx` 设置指定字段，例如 `withYear(2026)`。`plusXxx` 和 `minusXxx` 根据原值计算相对变化。方法返回结果，原对象保留原来的值。若需要更新变量，用 `date = date.plusDays(1)` 接住结果。
 
 ```java
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
+LocalDate ld = LocalDate.now(); // 年 月 日
 
-public class LocalAppointment {
-    public static void main(String[] args) {
-        LocalDate billingDate = LocalDate.of(2024, 1, 31);
-        LocalTime closingTime = LocalTime.of(23, 45);
-        LocalDateTime closing = LocalDateTime.of(billingDate, closingTime);
-
-        System.out.println(billingDate.plusMonths(1));
-        System.out.println(billingDate);
-        System.out.println(closingTime.plusMinutes(30));
-        System.out.println(closing.plusMinutes(30));
-    }
-}
+// 2、直接修改某个信息: withYear、withMonth、withDayOfMonth、withDayOfYear
+LocalDate ld2 = ld.withYear(2099);
+LocalDate ld3 = ld.withMonth(1);
+System.out.println(ld2);        //2099-12-18
+System.out.println(ld3);        //2026-01-18
+System.out.println(ld);         //2026-12-18
 ```
 
 | 操作 | 输出 | 原因 |
