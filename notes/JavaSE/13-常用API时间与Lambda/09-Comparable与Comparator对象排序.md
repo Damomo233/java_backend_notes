@@ -61,7 +61,7 @@ public class ArraysTest2 {
         students[3] = new Student("至尊宝", 167.5, 24);
 
         // 1、public static void sort(类型[] arr)：对数组进行排序。
-//        Arrays.sort(students);   .sort()无法直接
+//        Arrays.sort(students);   .sort()无法直接排序
 //        System.out.println(Arrays.toString(students));
 
         // 2、public static <T> void sort(T[] arr, Comparator<? super T> c)
