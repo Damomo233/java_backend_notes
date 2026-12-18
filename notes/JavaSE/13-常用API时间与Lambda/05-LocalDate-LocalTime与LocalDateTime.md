@@ -25,7 +25,7 @@ Date时间类 第一代； Calendar日期类 第二代； LocalDate/LocalTime/Lo
 | `LocalTime` | 时、分、秒和纳秒 | 每天的营业时间 |
 | `LocalDateTime` | 日期与时间字段 | 尚未指定时区的本地预约 |
 
-LocalDate vs Date: 底层数据表示不同(LocalDateTime-储存LocalDate和LocalTime类型数据，这两个类有分别储存年月日时分秒 Date-储存Long数据表示毫秒时间戳)、可变性不同(LocalDateTime可以不修改原对象)、能否唯一确定一个时刻不同。
+LocalDateTime vs Date: 底层数据表示不同(LocalDateTime-储存LocalDate和LocalTime类型数据，这两个类有分别储存年月日时分秒 Date-储存Long数据表示毫秒时间戳)、可变性不同(LocalDateTime可以不修改原对象)、LocalDateTime不区分时区。
 
 三种类型都可以用 `now()` 读取按系统默认时区解释的当前值，用 `of(...)` 从明确字段创建。它们不记录时区或 UTC 偏移。把一个 `LocalDateTime` 转成全球时间线上的时刻，需要指定时区或偏移。
 
