@@ -11,7 +11,7 @@
 
 ## 1. 根据字段选择类型
 
-Date时间类 第一代； Calendar日期类 第二代； Lcoal
+Date时间类 第一代； Calendar日期类 第二代； LocalDate/LocalTime/LocalDateTime 第三代
 
 | 类型 | 保存的内容 | 常见用途 |
 | --- | --- | --- |
