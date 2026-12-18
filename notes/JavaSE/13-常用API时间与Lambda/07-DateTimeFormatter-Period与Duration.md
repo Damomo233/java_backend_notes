@@ -11,7 +11,7 @@
 
 ## 1. 日期文本的格式化和解析
 
-`DateTimeFormatter` 不可变且可安全共享。`formatter.format(value)` 将时间值写成文本。解析时，通过 `LocalDate.parse(text, formatter)` 或 `LocalDateTime.parse(text, formatter)` 选择需要的结果类型。解析失败会抛出 `DateTimeParseException`。
+`DateTimeFormatter` 不可变且可安全共享（线程安全），替代了Date类里的`SimpleDateFormat`。format(value)` 将时间值写成文本。解析时，通过 `LocalDate.parse(text, formatter)` 或 `LocalDateTime.parse(text, formatter)` 选择需要的结果类型。解析失败会抛出 `DateTimeParseException`。
 
 | 写法 | 含义 |
 | --- | --- |
