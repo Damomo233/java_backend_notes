@@ -35,6 +35,17 @@ LocalDateTime vs Date: 底层数据表示不同(LocalDateTime-储存LocalDate和
 ```java
 LocalDate ld = LocalDate.now(); // 年 月 日
     System.out.println(ld);
+
+
+ // 1、获取日期对象中的信息
+    int year = ld.getYear(); // 年
+    int month = ld.getMonthValue(); // 月(1-12)
+    int day = ld.getDayOfMonth(); // 日
+    int dayOfYear = ld.getDayOfYear();  // 一年中的第几天
+    int dayOfWeek = ld.getDayOfWeek().getValue(); // 星期几
+    System.out.println(year);
+    System.out.println(day);
+    System.out.println(dayOfWeek);
 ```
 
 
