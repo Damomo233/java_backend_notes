@@ -51,18 +51,20 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 
-public class ZoneConversion {
-    public static void main(String[] args) {
-        ZonedDateTime shanghai = LocalDateTime.of(2024, 7, 1, 12, 0)
-                .atZone(ZoneId.of("Asia/Shanghai"));
-        Instant instant = shanghai.toInstant();
-        ZonedDateTime newYork = instant.atZone(ZoneId.of("America/New_York"));
+ // 1、创建Instant的对象，获取此刻时间信息
+        Instant now = Instant.now(); // 不可变对象
 
-        System.out.println(instant);
-        System.out.println(newYork);
-        System.out.println(shanghai.toInstant().equals(newYork.toInstant()));
-    }
-}
+        // 2、获取总秒数
+        long second = now.getEpochSecond();
+        System.out.println(second);
+
+        // 3、不够1秒的纳秒数
+        int nano = now.getNano();
+        System.out.println(nano);
+
+        System.out.println(now);
+
+        Instant instant = now.plusNanos(111);
 ```
 
 Instant类由于精确到纳秒，适合做性能分析。
