@@ -13,7 +13,7 @@
 
 `DateTimeFormatter` 不可变且可安全共享（线程安全），替代了`SimpleDateFormat`类。`format(value)` 将时间值写成文本。解析时，通过 `LocalDate.parse(text, formatter)` 或 `LocalDateTime.parse(text, formatter)` 选择需要的结果类型。解析失败会抛出 `DateTimeParseException`。
 
-时间格式化方法：1.创建格式化器对象formatter 2. 对格式化器formatter调用.format(时间对象)，或对时间对象调用.format(格式化器对象)
+
 
 | 写法 | 含义 |
 | --- | --- |
@@ -22,7 +22,28 @@
 | `MM` / `mm` | 月份 / 分钟 |
 | `HH` / `hh` | 24 小时制 / 12 小时制，后者通常与 `a` 配合 |
 
-`ofPattern(...)` 默认采用 `SMART` 解析。例如 `2025-02-29` 可能被调整到 `2025-02-28`。使用 `withResolverStyle(ResolverStyle.STRICT)` 可以直接拒绝这个输入。在 ISO 格式可满足需求时，也可以使用 `DateTimeFormatter.ISO_LOCAL_DATE` 等预定义格式器。
+`ofPattern(...)` 默认采用 `SMART` 解析。例如 `2025-02-29` 可能被调整到 `2025-02-28`。
+
+时间格式化方法：1.创建格式化器对象formatter 2. 对格式化器formatter调用.format(时间对象)，或对时间对象调用.format(格式化器对象)
+
+
+```java
+ // 1、创建一个日期时间格式化器对象出来。
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日 HH:mm:ss");
+
+    // 2、对时间进行格式化
+    LocalDateTime now = LocalDateTime.now();
+    System.out.println(now);
+
+    String rs = formatter.format(now); // 正向格式化
+    System.out.println(rs);
+
+    // 3、格式化时间，其实还有一种方案。
+    String rs2 = now.format(formatter); // 反向格式化
+    System.out.println(rs2);
+
+```
+
 
 ## 2. Period 和 Duration 的单位
 
