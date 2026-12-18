@@ -63,6 +63,14 @@ LocalDate ld3 = ld.withMonth(1);
 System.out.println(ld2);        //2099-12-18
 System.out.println(ld3);        //2026-01-18
 System.out.println(ld);         //2026-12-18
+
+// 3、把某个信息加多少: plusYears、plusMonths、plusDays、plusWeeks
+LocalDate ld4 = ld.plusYears(2);
+LocalDate ld5 = ld.plusMonths(2);
+
+// 4、把某个信息减多少：minusYears、minusMonths、minusDays、minusWeeks
+LocalDate ld6 = ld.minusYears(2);
+LocalDate ld7 = ld.minusMonths(2);
 ```
 
 | 操作 | 输出 | 原因 |
