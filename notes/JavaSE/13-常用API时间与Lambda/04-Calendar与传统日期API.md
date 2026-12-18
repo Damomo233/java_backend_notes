@@ -17,8 +17,8 @@
 | --- | --- |
 | `set(field, value)` | 指定某个字段的值 |
 | `add(field, amount)` | 按日历规则加减，必要时影响更大的字段 |
-| `getTime()` / `setTime(date)` | 与 `Date` 互转 |
-| `getTimeInMillis()` / `setTimeInMillis(value)` | 与纪元毫秒数互转 |
+| `getTime()` | 与 `Date` 互转 |
+| `getTimeInMillis()` | 与纪元毫秒数互转 |
 
 ## 2. 跨月调整和输入校验
 
