@@ -11,7 +11,7 @@
 
 ## 1. Calendar 用时区解释日期字段
 
-`Calendar.getInstance()` 创建一个按当前时间初始化的日历。可以传入时区，固定年月日、小时等字段的解释方式。`get(Calendar.YEAR)` 读取年，`get(Calendar.DAY_OF_MONTH)` 读取月中的日。`Calendar.MONTH` 从 `0` 开始，通常直接使用 `Calendar.JANUARY` 等常量，展示为普通月份时加 `1`。
+`Calendar.getInstance()` 创建一个按当前时间初始化的日历。可以传入时区，固定年月日、小时等字段的解释方式。打印后可显示所有当前时间信息。`get(Calendar.YEAR)` 读取年，`get(Calendar.DAY_OF_MONTH)` 读取月中的日。`Calendar.MONTH` 从 `0` 开始，通常直接使用 `Calendar.JANUARY` 等常量，展示为普通月份时加 `1`。
 
 | 操作 | 作用 |
 | --- | --- |
