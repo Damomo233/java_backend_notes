@@ -31,7 +31,7 @@ public class CalendarDemo {
         Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
         calendar.clear();
         calendar.set(2024, Calendar.JANUARY, 31);
-        calendar.add(Calendar.MONTH, 1);
+        calendar.add(Calendar.MONTH, 1);    // Month这里写1，输出的是2月
 
         System.out.printf("%04d-%02d-%02d%n",
                 calendar.get(Calendar.YEAR),
