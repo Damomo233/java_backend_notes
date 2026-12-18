@@ -17,11 +17,9 @@
 - `ZoneId.getAvailableZoneIds()` 可查看当前环境提供的地区标识。
 - `ZoneId.of(String zoneID)`  把某个时区id封装成ZoneId对象。
 
-- `ZonedDateTime now(ZoneId zone)` 获取某个时区的ZonedDateTime对象。
+- `ZonedDateTime now(ZoneId zone)` 获取某个时区的ZonedDateTime对象。不写默认本机时区对象
 - `ZonedDateTime.now(Clock.systemUTC())` 世界标准时间。
-- `local.atZone(zone)` 按指定时区解释本地日期时间。
-- `zoned.withZoneSameInstant(otherZone)` 保持同一时刻并重算目标地区的日期、时间与偏移。
-- `zoned.withZoneSameLocal(otherZone)` 尽量保留本地字段，重新解释后对应的时刻通常会变。
+-  .withXXX() /.minusXXX() / .plusXXX() 设置/减去/增加XXX
 
 ```java
 // 1、ZoneId的常见方法：
