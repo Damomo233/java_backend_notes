@@ -25,6 +25,8 @@ Date时间类 第一代； Calendar日期类 第二代； LocalDate/LocalTime/Lo
 | `LocalTime` | 时、分、秒和纳秒 | 每天的营业时间 |
 | `LocalDateTime` | 日期与时间字段 | 尚未指定时区的本地预约 |
 
+LocalDate vs Date: 底层数据表示不同、可变性不同、能否唯一确定一个时刻不同。
+
 三种类型都可以用 `now()` 读取按系统默认时区解释的当前值，用 `of(...)` 从明确字段创建。它们不记录时区或 UTC 偏移。把一个 `LocalDateTime` 转成全球时间线上的时刻，需要指定时区或偏移。
 
 读取日期字段时，`getMonthValue()` 返回 `1` 到 `12`，`getDayOfWeek()` 返回枚举 `DayOfWeek`。读取时间字段时，`getHour()` 返回 `0` 到 `23`，`getNano()` 返回当前秒内的纳秒数。
