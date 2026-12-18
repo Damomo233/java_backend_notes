@@ -15,6 +15,10 @@
 
 **自然顺序（Natural Ordering）** 由类型实现 `Comparable<T>` 并在 `compareTo(T other)` 中定义。`Arrays.sort(objects)` 使用自然顺序，数组元素需要能相互比较。
 
+
+
+
+
 **比较器（Comparator）** 把排序规则放在对象类型之外。`Arrays.sort(objects, comparator)` 使用传入的比较器，即使元素已经实现了 `Comparable`。同一类对象可以用不同的比较器按价格、日期或优先级排序。
 
 | 比较结果 | 对排序结果的影响 |
