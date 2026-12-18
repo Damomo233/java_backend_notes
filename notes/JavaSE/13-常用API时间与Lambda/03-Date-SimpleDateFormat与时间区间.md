@@ -51,31 +51,79 @@ public static void main(String[] args) {
 
 `MM` 与 `mm` 含义不同。`SimpleDateFormat` 默认宽松解析，可能将无效日期进位到下个月。`setLenient(false)` 拒绝此类非法日期，`parse(String)` 仍可能接受合法日期前缀后的多余字符。需要整串匹配时，可以用 `parse(String, ParsePosition)` 检查结果及最终索引。格式器内部有可变状态，多线程中应避免直接共享同一个实例。
 
+```java
+public class Test2SimpleDateFormat {
+    public static void main(String[] args) throws ParseException {
+        // 目标：掌握SimpleDateFormat的使用。
+        // 1、准备一些时间
+        Date d = new Date();
+        System.out.println(d);
+
+        long time = d.getTime();
+        System.out.println(time);
+
+        // 2、格式化日期对象，和时间 毫秒值。
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy年MM月dd日 HH:mm:ss EEE a");
+
+        String rs = sdf.format(d);
+        String rs2 = sdf.format(time);
+        System.out.println(rs);
+        System.out.println(rs2);
+        System.out.println("-------------------------------------------------------------------");
+
+        // 目标：掌握SimpleDateFormat解析字符串时间 成为日期对象。
+        String dateStr = "2022-12-12 12:12:11";
+        // 1、创建简单日期格式化对象 , 指定的时间格式必须与被解析的时间格式一模一样，否则程序会出bug.
+        SimpleDateFormat sdf2 = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        Date d2 = sdf2.parse(dateStr);
+        System.out.println(d2);
+    }
+}
+```
+
 ## 3. 秒杀窗口的起止边界
 
 ```java
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.TimeZone;
+import java.util.Date;
 
-public class OrderWindow {
+public class Test3 {
     public static void main(String[] args) throws ParseException {
-        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-        format.setTimeZone(TimeZone.getTimeZone("Asia/Shanghai"));
-        format.setLenient(false);
+        // 目标：完成秒杀案例。
+        // 1、把开始时间、结束时间、小贾下单时间、小皮下单时间拿到程序中来。
+        String start = "2023年11月11日 0:0:0";
+        String end = "2023年11月11日 0:10:0";
+        String xj = "2023年11月11日 0:01:18";
+        String xp = "2023年11月11日 0:10:57";
 
-        long start = format.parse("2026-03-15 09:00:00").getTime();
-        long end = format.parse("2026-03-15 09:10:00").getTime();
+        // 2、把字符串的时间解析成日期对象。
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy年MM月dd日 HH:mm:ss");
+        Date startDt = sdf.parse(start);
+        Date endDt = sdf.parse(end);
+        Date xjDt = sdf.parse(xj);
+        Date xpDt = sdf.parse(xp);
 
-        for (String text : new String[] {
-                "2026-03-15 08:59:59", "2026-03-15 09:00:00",
-                "2026-03-15 09:10:00", "2026-03-15 09:10:01"
-        }) {
-            long order = format.parse(text).getTime();
-            System.out.println(start <= order && order <= end);
+        // 3、开始判断小皮和小贾是否秒杀成功了。
+        // 把日期对象转换成时间毫秒值来判断
+        long startTime = startDt.getTime();
+        long endTime = endDt.getTime();
+        long xjTime = xjDt.getTime();
+        long xpTime = xpDt.getTime();
+
+        if(xjTime >= startTime && xjTime <= endTime){
+            System.out.println("小贾您秒杀成功了~~");
+        }else {
+            System.out.println("小贾您秒杀失败了~~");
+        }
+
+        if(xpTime >= startTime && xpTime <= endTime){
+            System.out.println("小皮您秒杀成功了~~");
+        }else {
+            System.out.println("小皮您秒杀失败了~~");
         }
     }
 }
 ```
 
-按顺序输出 `false`、`true`、`true`、`false`。业务采用闭区间 `[start, end]`，两个端点都有效。连续时间段需要避免交界时刻重复归属时，可采用 `[start, end)`，把右侧比较改成 `order < end`。如果输入允许毫秒，结束时间 `09:10:00.000` 只包含这一毫秒。
+按顺序输出 `小贾您秒杀成功了~~`、`小皮您秒杀失败了~~`。Date类是时间对象类，SimpleDateFormat是按给定模式把文本转换回日期。
