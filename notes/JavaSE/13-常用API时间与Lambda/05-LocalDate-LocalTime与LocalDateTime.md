@@ -85,3 +85,10 @@ LocalDate ld7 = ld.minusMonths(2);
 ## 3. 拆分和比较
 
 `dateTime.toLocalDate()` 与 `dateTime.toLocalTime()` 分别取出日期和时间。`date.atTime(time)` 可将两者组合。使用 `equals` 比较值，并用 `isBefore`、`isAfter` 判断先后。比较同一类型的两个相等值时，`isBefore` 和 `isAfter` 均为 `false`，闭区间比较应明确处理相等。
+
+```java
+    // 、判断2个日期对象，是否相等，在前还是在后： equals isBefore isAfter
+        System.out.println(ld8.equals(ld9));// true
+        System.out.println(ld8.isAfter(ld)); // true
+        System.out.println(ld8.isBefore(ld)); // false
+```
