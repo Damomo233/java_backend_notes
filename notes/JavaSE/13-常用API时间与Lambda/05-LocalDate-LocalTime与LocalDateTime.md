@@ -11,7 +11,9 @@
 
 ## 1. 根据字段选择类型
 
-Date时间类 第一代； Calendar日期类 第二代； LocalDate/LocalTime/LocalDateTime 第三代
+Date时间类 第一代； Calendar日期类 第二代； LocalDate/LocalTime/LocalDateTime 第三代。
+
+为什么要学第三代？JDK8 新增的时间api有什么优势？
 
 | 类型 | 保存的内容 | 常见用途 |
 | --- | --- | --- |
