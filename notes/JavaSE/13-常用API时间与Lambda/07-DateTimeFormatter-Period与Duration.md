@@ -13,7 +13,7 @@
 
 `DateTimeFormatter` 不可变且可安全共享（线程安全），替代了`SimpleDateFormat`类。`format(value)` 将时间值写成文本。解析时，通过 `LocalDate.parse(text, formatter)` 或 `LocalDateTime.parse(text, formatter)` 选择需要的结果类型。解析失败会抛出 `DateTimeParseException`。
 
-有两种format方法：1.
+时间格式化方法：1.创建格式化器对象formatter 2. 对格式化器formatter调用.format(时间对象)，或对时间对象调用.format(格式化器对象)
 
 | 写法 | 含义 |
 | --- | --- |
