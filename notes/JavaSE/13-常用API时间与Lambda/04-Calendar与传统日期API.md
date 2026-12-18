@@ -47,6 +47,4 @@ public class CalendarDemo {
 
 ## 3. 选择适合的表示
 
-- 已有接口接收 `Date` 时，在接口边界使用 `Date.from(instant)` 或 `date.toInstant()`。`Date` 只能保留毫秒精度。
-- 日历逻辑若已经通过 `Calendar` 接收时区和字段，可继续在边界转换。新的纯日期计算可使用 `LocalDate`，明确带时区的时间可使用 `ZonedDateTime`。
 - `Date` 和 `Calendar` 均可变。频繁跨方法传递时，应留意调用方是否可能改动同一个对象。`java.time` 的常见日期时间值类型采用不可变设计，调整后应使用返回值。
