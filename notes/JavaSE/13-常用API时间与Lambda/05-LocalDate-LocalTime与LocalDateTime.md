@@ -92,3 +92,11 @@ LocalDate ld7 = ld.minusMonths(2);
         System.out.println(ld8.isAfter(ld)); // true
         System.out.println(ld8.isBefore(ld)); // false
 ```
+
+## 4. LocalDate,LocalTime 和LocalDateTime 可以互相转化
+
+```java
+LocalDate ld = ldt.toLocalDate();
+LocalTime lt = ldt.toLocalTime();
+LocalDateTime ldt10 = LocalDateTime.of(ld, lt);
+```
