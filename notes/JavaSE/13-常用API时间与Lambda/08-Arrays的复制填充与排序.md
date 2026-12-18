@@ -22,7 +22,7 @@
 
 ## 2. 按下标生成元素并原地排序
 
-`Arrays.setAll(a, generator)` 把元素**下标**传给生成函数，将返回值写回对应位置。`Arrays.fill(a, value)` 将相同的值写到每个位置。`Arrays.sort(a)` 直接排序数组。调用范围重载 `sort(a, from, to)` 时仍使用左闭右开区间。
+`Arrays.setAll(double[] array, generator)` 把元素**下标**传给生成函数，将返回值写回对应位置。`Arrays.fill(a, value)` 将相同的值写到每个位置。`Arrays.sort(a)` 直接排序数组。调用范围重载 `sort(a, from, to)` 时仍使用左闭右开区间。
 
 ```java
 import java.util.Arrays;
