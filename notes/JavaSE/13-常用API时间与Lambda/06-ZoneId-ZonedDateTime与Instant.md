@@ -47,9 +47,6 @@ System.out.println(now);
 
 ```java
 import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
 
  // 1、创建Instant的对象，获取此刻时间信息
         Instant now = Instant.now(); // 不可变对象
