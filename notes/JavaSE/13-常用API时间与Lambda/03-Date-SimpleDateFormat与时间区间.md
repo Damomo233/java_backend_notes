@@ -127,5 +127,5 @@ public class Test3 {
 ```
 
 按顺序输出 `小贾您秒杀成功了~~`、`小皮您秒杀失败了~~`。
-Date类是时间对象类，
+Date类是时间对象类，.getTime()用于获取毫秒时间戳，并可直接用于时间比较。
 SimpleDateFormat类将日期对象（Date）转换为特定格式的字符串，或者将格式化的日期字符串解析回日期对象。.parse()将String 文本转化为date对象，.farmat()将时间对象再转化为String。
