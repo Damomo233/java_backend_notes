@@ -13,7 +13,7 @@
 
 对于数列中的元素为对象的，该如何排序？
 
-**自然顺序（Natural Ordering）** 由类型实现 `Comparable<T>` 并在 `compareTo(T other)` 中定义。`Arrays.sort(objects)` 使用自然顺序，数组元素需要能相互比较。
+方法1： **自然顺序（Natural Ordering）** 由类型实现 `Comparable<T>` 并在 `compareTo(T other)` 中定义。`Arrays.sort(objects)` 使用自然顺序，数组元素需要能相互比较。
 
 ```java
 public class Student implements Comparable<Student>{        // 注意应用implement接口
@@ -61,32 +61,9 @@ public class ArraysTest2 {
         students[3] = new Student("至尊宝", 167.5, 24);
 
         // 1、public static void sort(类型[] arr)：对数组进行排序。
-//        Arrays.sort(students);   .sort()无法直接排序
-//        System.out.println(Arrays.toString(students));
-
-        // 2、public static <T> void sort(T[] arr, Comparator<? super T> c)
-        // 参数一：需要排序的数组
-        // 参数二：Comparator比较器对象（用来制定对象的比较规则）
-        Arrays.sort(students, new Comparator<Student>() {
-            @Override
-            public int compare(Student o1, Student o2) {
-                // 制定比较规则了：左边对象 o1   右边对象 o2
-                // 约定1：认为左边对象 大于 右边对象 请您返回正整数
-                // 约定2：认为左边对象 小于 右边对象 请您返回负整数
-                // 约定3：认为左边对象 等于 右边对象 请您一定返回0
-//                if(o1.getHeight() > o2.getHeight()){
-//                    return 1;
-//                }else if(o1.getHeight() < o2.getHeight()){
-//                    return -1;
-//                }
-//                return 0; // 升序
-                 return Double.compare(o1.getHeight(), o2.getHeight()); // 升序
-                // return Double.compare(o2.getHeight(), o1.getHeight()); // 降序
-            }
-        });
+        Arrays.sort(students);   .sort()无法直接排序
         System.out.println(Arrays.toString(students));
-    }
-}    
+    }}
 ```
 
 
