@@ -11,7 +11,7 @@
 
 ## 1. 目标类型给出方法签名
 
-**函数式接口（Functional Interface）** 就是一个有且仅有一个抽象方法，但是可以有多个非抽象方法的接口。函数式接口可以被隐式转换为 lambda 表达式。例如 `IntUnaryOperator` 的 `applyAsInt(int)` 接收和返回 `int`。接口可以另有默认方法或静态方法。`@FunctionalInterface` 让编译器检查这一约束。Java 判定函数式接口时会忽略与 `Object` 公有方法签名匹配的抽象声明，并统一可合并的继承声明。
+**函数式接口（Functional Interface）** 就是一个有且仅有一个抽象方法，但是可以有多个非抽象方法的**接口**。函数式接口可以被隐式转换为 lambda 表达式。例如 `IntUnaryOperator` 的 `applyAsInt(int)` 接收和返回 `int`。接口可以另有默认方法或静态方法。`@FunctionalInterface` 让编译器检查这一约束。Java 判定函数式接口时会忽略与 `Object` 公有方法签名匹配的抽象声明，并统一可合并的继承声明。
 
 Lambda 的类型由赋值、传参或显式转换等上下文确定。抽象类即使只声明一个抽象方法，也无法作为 Lambda 的目标类型。只写 `var rule = x -> x + 1;` 时，编译器也缺少用来推断的函数式接口类型。
 
