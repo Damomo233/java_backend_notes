@@ -25,6 +25,7 @@
 - [JavaSE 基础加强 Day07 集合二与 Stream](notes/JavaSE/README.md#javase-基础加强-day07-集合二与-stream)
 - [JavaSE 基础加强 Day08 · File 递归与 IO 一](notes/JavaSE/README.md#javase-基础加强-day08)
 - [JavaSE 基础加强 Day09 · IO 流二](notes/JavaSE/README.md#javase-基础加强-day09)
+- [JavaSE 基础加强 Day10 · XML 属性文件与日志](notes/JavaSE/README.md#javase-基础加强-day10)
 
 ## 主要学习来源
 
