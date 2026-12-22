@@ -1,0 +1,77 @@
+# Lecture 1：线程启动与 Runnable 任务
+
+## Learning Objectives
+
+- 判断一段代码由哪条线程执行。
+- 用子类、匿名内部类和 Lambda 表达任务，区分任务复用与线程复用。
+
+## Prerequisites
+
+熟悉方法调用、继承、接口及 Lambda 表达式。
+
+## 1. 从一条执行路径开始
+
+**线程（Thread）** 是进程中独立调度的一条执行路径。启动 Java 程序时，主线程进入 `main`。主线程依次调用两个耗时方法时，第一个方法返回后，第二个才会开始。若把其中一项放到新线程，主线程就能继续向下执行。
+
+### 1.1 同一个 run 方法由谁执行
+
+```java
+public class Launch {
+    static class Reporter extends Thread {
+        Reporter() { super("report"); }
+
+        @Override public void run() {
+            System.out.println(Thread.currentThread().getName());
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Reporter worker = new Reporter();
+        worker.run();
+        worker.start();
+        worker.join();
+        System.out.println("done");
+    }
+}
+```
+
+直接调用 `run()` 时，主线程进入这个普通方法。`start()` 启动新线程，由新线程执行 `run()`。`join()` 让主线程等到它结束。在标准命令行启动下，三行输出依次为 `main`、`report`、`done`。
+
+| 操作 | 执行效果 | 能否重复 |
+|---|---|---|
+| `new Reporter()` | 构造对象 | 可以构造多个对象 |
+| `worker.run()` | 当前调用者执行方法体 | 可以调用多次 |
+| `worker.start()` | 增加一条独立执行路径 | 每个线程对象只能成功启动一次 |
+
+**易错点** 同一个对象即使已经结束，再次 `start()` 也会抛出 `IllegalThreadStateException`。如果把 `join()` 移走，`done` 和 `report` 的先后就没有保证。连续几次看到相同顺序也很正常。
+
+## 2. 把任务交给线程
+
+**Runnable** 用 `void run()` 描述一件事。实现它的类还可以继承其他父类。`Thread(Runnable target, String name)` 把任务和执行它的线程联系起来。
+
+```java
+class Labels {
+    static class PrintLabel implements Runnable {
+        @Override public void run() {
+            System.out.println(Thread.currentThread().getName());
+        }
+    }
+    public static void main(String[] args) {
+        Runnable named = new PrintLabel();
+        Runnable anonymous = new Runnable() {
+            @Override public void run() { System.out.println("B"); }
+        };
+        Runnable shortForm = () -> System.out.println("C");
+
+        new Thread(named, "A").start();
+        new Thread(anonymous).start();
+        new Thread(shortForm).start();
+    }
+}
+```
+
+三个任务各执行一次，A、B、C 的输出顺序由调度决定。匿名内部类就地给出实现，Lambda 借助目标类型补全方法签名。需要保存构造参数或在多处复用逻辑时，可以像 `PrintLabel` 一样单独定义类。
+
+### 2.1 两个线程拿到同一个任务对象
+
+把 `named` 分别传给两个新线程，两个线程有各自的方法调用栈，却都能访问这个任务对象的字段。`run()` 内的局部计数器各有一份。若把计数器改成任务的实例字段，两个线程就会读写同一个值，需要重新考虑同步。

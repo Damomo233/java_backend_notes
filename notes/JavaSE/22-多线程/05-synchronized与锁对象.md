@@ -1,0 +1,70 @@
+# Lecture 5：synchronized 与锁对象
+
+## Learning Objectives
+
+- 给同一份共享状态选择稳定的锁对象。
+- 判断实例同步方法、静态同步方法与同步代码块何时互斥。
+
+## Prerequisites
+
+能识别共享字段，理解 `this` 与 `static` 的区别。
+
+## 1. 锁对象决定谁需要排队
+
+**临界区（Critical Section）** 是需要互斥执行的代码。进入 `synchronized (对象)` 之前，线程先取得该对象的监视器锁。其他试图取得同一把锁的线程要等待。正常返回或因异常离开代码块时，JVM 自动释放这次获得的锁。
+
+### 1.1 把一次支取封装成一个操作
+
+```java
+public class Wallet {
+    private int balance = 100;
+
+    boolean draw(int amount) {
+        if (amount <= 0) throw new IllegalArgumentException();
+        synchronized (this) {
+            if (amount > balance) return false;
+            balance -= amount;
+            return true;
+        }
+    }
+
+    synchronized int remaining() { return balance; }
+
+    public static void main(String[] args) throws InterruptedException {
+        Wallet w = new Wallet();
+        Runnable request = () -> System.out.println(w.draw(80));
+        Thread a = new Thread(request), b = new Thread(request);
+        a.start();
+        b.start();
+        a.join();
+        b.join();
+        System.out.println(w.remaining());
+    }
+}
+```
+
+金额是否合法只依赖参数，可以提前检查。余额是否足够取决于其他线程的操作，要在锁内判断。第一个进入的线程把余额改成 20，第二个取得同一把锁后能看见这个变化，只能返回 `false`。
+
+**输出顺序** 两次请求各有一次 `true` 和 `false`，最后一行是 `20`。打印发生在 `draw` 返回之后，打印顺序未必等于扣款顺序。
+
+## 2. 同步方法省略了哪把锁
+
+| 写法 | 锁对象 | 与 `w.draw(80)` 是否互斥 |
+|---|---|---|
+| `w.remaining()` | 实例 `w` | 是 |
+| `synchronized (w)` | 实例 `w` | 是 |
+| 另一实例的同步方法 | 另一实例 | 否 |
+| `Wallet` 的静态同步方法 | `Wallet.class` | 否 |
+
+实例同步方法相当于用 `synchronized (this)` 包住整个方法体。静态同步方法使用声明该方法的类对象。若共享的是全局计数，给每个实例各加一把锁会让不同实例同时改写计数。
+
+### 2.1 两种看似加锁的错误
+
+- 每次进入方法都写 `synchronized (new Object())`，各次调用拿到不同对象，无法互斥。
+- 多个账户共用一把全局锁，独立账户之间也必须排队。如果操作只涉及单个账户，可以让每个账户拥有自己的锁。
+
+## 3. 所有访问都要遵守同一约定
+
+普通方法仍可以在别的线程持锁时运行。若增加一个无同步的 `setBalance`，它就能绕开保护。可以用 `private final Object guard = new Object()` 隔离外部干扰，此时包括查询在内的所有相关方法都要改用 `guard`。
+
+临界区要覆盖完整的业务条件与更新。与共享数据无关的格式转换、慢速输出可以移到锁外。需要记录当时的余额时，先在锁内取快照。
