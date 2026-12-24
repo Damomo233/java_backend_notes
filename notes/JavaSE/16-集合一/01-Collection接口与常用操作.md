@@ -14,7 +14,36 @@
 | `Collection<E>` | 每次处理一个元素。`List` 有顺序，有索引，可重复，`Set` 约束元素唯一性 | `ArrayList`、`LinkedList`、`HashSet`、`LinkedHashSet`、`TreeSet` |
 | `Map<K, V>` | 每个键对应一个值，键在映射中唯一 | `HashMap`、`LinkedHashMap`、`TreeMap` |
 
-`Map` 属于集合框架，和 `Collection` 是独立接口。`Collection<String> words = new ArrayList<>();` 让编译器只暴露 `Collection` 的方法。`words.add("Java")` 可以调用，按索引的 `words.get(0)` 则需要 `List` 类型的引用。泛型参数使用引用类型，存整数可以写成 `Collection<Integer>`，加入 `int` 时会自动装箱。
+`Map` 属于集合框架，和 `Collection` 是独立接口。`Collection<String> words = new ArrayList<>();` 让编译器只暴露 `Collection` 的方法。`words.add("Java")` 可以调用，按索引的 `words.get(0)` 则需要 `List` 类型的引用。泛型参数使用引用类型，存整数可以写成 `Collection<Integer>`，加入 `int` 时会自动装箱。   
+
+```java
+import java.util.ArrayList;
+import java.util.HashSet;
+
+/**
+ * 目标：认识Collection体系的特点。
+ */
+public class CollectionTest1 {
+    public static void main(String[] args) {
+        // 简单确认一下Collection集合的特点。
+        ArrayList<String> list = new ArrayList<>(); // 有序 可重复 有索引
+        list.add("java1");
+        list.add("java2");
+        list.add("java1");
+        list.add("java2");
+        System.out.println(list);
+
+        HashSet<String> set = new HashSet<>(); // 无序，不重复，无索引
+        set.add("java1");
+        set.add("java2");
+        set.add("java1");
+        set.add("java2");
+        set.add("java3");
+        System.out.println(set);
+
+    }
+}
+```
 
 ## 2. 增删、查询与批量添加
 
