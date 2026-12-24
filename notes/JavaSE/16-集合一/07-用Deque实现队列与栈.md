@@ -14,37 +14,48 @@
 栈   加入与取出 ⇄ [ 栈顶 | 栈底 ]
 ```
 
-| 意图 | 容器为空时返回 `null` | 容器为空时抛 `NoSuchElementException` |
+| 意图 | 队列 | 栈 |
 | --- | --- | --- |
-| 读队首或栈顶 | `peekFirst()`、`peek()` | `getFirst()`、`element()` |
-| 移除队首或弹栈 | `pollFirst()`、`poll()` | `removeFirst()`、`pop()` |
-| 读取或移除尾部 | `peekLast()`、`pollLast()` | `getLast()`、`removeLast()` |
+| 添加元素 | `addLast` | `addFirst()`、`push()` |
+| 移除元素 | `removeFirst` | `removeFirst()`、`pop()` |
 
-队列用 `offerLast(e)` 或 `addLast(e)` 入队，栈用 `push(e)` 或 `addFirst(e)` 入栈。对可能有容量限制的 `Deque` 实现，`offerLast` 可以在无法插入时返回 `false`，`addLast` 此时抛出 `IllegalStateException`。
+
 
 ## 2. 从出队顺序验证行为
+注意，队列和栈调用都是linkedlist类里的方法，不要搞多态
 
 ```java
 import java.util.Deque;
 import java.util.LinkedList;
 
-public class DequeEndsDemo {
-    public static void main(String[] args) {
-        Deque<String> queue = new LinkedList<>();
-        queue.offerLast("打印报告");
-        queue.offerLast("打印发票");
-        System.out.println(queue.pollFirst());
-        System.out.println(queue.pollFirst());
-        System.out.println(queue.pollFirst());
-
-        Deque<String> undo = new LinkedList<>();
-        undo.push("插入段落");
-        undo.push("修改标题");
-        System.out.println(undo.peek());
-        System.out.println(undo.pop());
-        System.out.println(undo.getFirst());
+public static void main(String[] args) {
+        // 1、创建一个队列。
+        LinkedList<String> queue = new LinkedList<>();
+        // 入队
+        queue.addLast("第1号人");
+        queue.addLast("第2号人");
+        queue.addLast("第3号人");
+        queue.addLast("第4号人");
+        System.out.println(queue);      // [第1号人, 第2号人, 第3号人, 第4号人]
+        // 出队
+        System.out.println(queue.removeFirst());        // 第1号人
+        System.out.println(queue.removeFirst());        // 第2号人
+        System.out.println(queue.removeFirst());        // 第3号人
+        System.out.println(queue);                      // [第4号人]
+        System.out.println("--------------------------------------------------");
+        // 2、创建一个栈对象。
+        LinkedList<String> stack = new LinkedList<>();
+        // 压栈(push)
+        stack.push("第1颗子弹");    // 源码就是addFirst()
+        stack.push("第2颗子弹");
+        stack.push("第3颗子弹");
+        stack.push("第4颗子弹");
+        System.out.println(stack);      // [第4颗子弹, 第3颗子弹, 第2颗子弹, 第1颗子弹]
+        // 出栈(pop)
+        System.out.println(stack.pop());        // 源码就是removeFirst()
+        System.out.println(stack.pop());
+        System.out.println(stack);          // [第2颗子弹, 第1颗子弹]
     }
-}
 ```
 
-队列依次输出 `打印报告`、`打印发票` 和 `null`。栈先查看、再弹出 `修改标题`，此时栈顶是 `插入段落`。避免把 `null` 当作业务元素加入双端队列，这样 `poll` 返回 `null` 就能明确表示没有任务。`ArrayDeque` 也提供相同的双端操作，且会拒绝 `null` 元素。
+

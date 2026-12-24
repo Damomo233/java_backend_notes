@@ -7,15 +7,62 @@
 
 ## 1. 元素唯一性与迭代顺序是两件事
 
-`Set` 没有基于整数位置的 `get(i)`。添加重复元素时，`add` 返回 `false`，集合内容保持不变。判重和迭代顺序取决于实现。
+`Set` 无重复元素，无顺序，无索引，也就是说没有基于整数位置的 `get(i)`；添加重复元素时，`add` 返回 `false`，集合内容保持不变。判重和迭代顺序取决于实现。
 
 | 实现 | 迭代顺序 | 如何判重 |
 | --- | --- | --- |
 | `HashSet` | API 未约定 | 哈希定位后判相等 |
 | `LinkedHashSet` | 插入顺序 | 哈希定位后判相等 |
-| `TreeSet` | 自然顺序或比较器指定的顺序 | 比较结果为 `0` |
+| `TreeSet` | 自然升序顺序或比较器指定的顺序 | 比较结果为 `0` |
 
-`HashSet` 偶然按某种顺序输出时，业务仍需要显式选择有相应顺序保证的集合。
+`HashSet` 偶然按某种顺序输出时，业务仍需要显式选择有相应顺序保证的集合。              
+
+```java
+public static void main(String[] args) {
+        // 1、创建一个Set集合的对象
+        Set<Integer> set = new HashSet<>(); //  HashSet: 无序 不重复 无索引
+    
+        set.add(666);
+        set.add(555);
+        set.add(555);
+        set.add(888);
+        set.add(888);
+        set.add(777);
+        set.add(777);
+        System.out.println(set);        // [888, 777, 666, 555]
+    }
+```
+```java
+public static void main(String[] args) {
+        // 1、创建一个Set集合的对象
+        Set<Integer> set = new LinkedHashSet<>(); //  有序 不重复 无索引
+
+        set.add(666);
+        set.add(555);
+        set.add(555);
+        set.add(888);
+        set.add(888);
+        set.add(777);
+        set.add(777);
+        System.out.println(set);        // [666, 555, 888, 777]
+    }
+```
+
+```java
+public static void main(String[] args) {
+        // 1、创建一个Set集合的对象
+        Set<Integer> set = new TreeSet<>(); //  可排序（升序） 不重复 无索引
+
+        set.add(666);
+        set.add(555);
+        set.add(555);
+        set.add(888);
+        set.add(888);
+        set.add(777);
+        set.add(777);
+        System.out.println(set);        // [555, 666, 777, 888]
+    }
+```
 
 ## 2. 哈希表负责查找，双向链接负责顺序
 
