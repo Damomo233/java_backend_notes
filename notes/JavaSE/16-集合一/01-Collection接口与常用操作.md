@@ -86,15 +86,11 @@ public class CollectionTest1 {
 | `remove(Object o)` | 删除一个匹配的元素，找到并删除才返回 `true`。对 `List`，删除第一个匹配项 |
 | `contains(Object o)` | 按集合的匹配规则查找。例如 `ArrayList<String>` 比较字符串内容且区分大小写 |
 | `size()`、`isEmpty()` | 返回元素个数，或判断集合是否为空 |
-| `clear()` | 清空当前集合 |
+| `clear()` | 清空当前集合 |        
 
-### 2.1 集合转成数组
-
-`toArray()` 返回 `Object[]`。需要具体元素类型时，可以传入匹配的数组，例如 `toArray(new String[0])`，或在 Java 11 及以上使用 `toArray(String[]::new)`。转换得到的数组不会随着集合的增删而变化。引用类型元素仍指向原来的对象。
 
 ```java
-public static void main(String[] args) {
-    Collection<String> c = new ArrayList<>(); // 多态写法
+ Collection<String> c = new ArrayList<>(); // 多态写法
     // 1.public boolean add(E e)：添加元素, 添加成功返回true。
     c.add("java1");
     c.add("java1");
@@ -119,7 +115,28 @@ public static void main(String[] args) {
 
     // 6.public boolean remove(E e)：删除某个元素:如果有多个重复元素默认删除前面的第一个！
     System.out.println(c.remove("java1"));
-    System.out.println(c);
+    System.out.println(c);      
+
+    // 把一个集合的全部数据倒入到另一个集合中去。
+    Collection<String> c1 = new ArrayList<>();
+    c1.add("java1");
+    c1.add("java2");
+    Collection<String> c2 = new ArrayList<>();
+    c2.add("java3");
+    c2.add("java4");
+    c1.addAll(c2); // 就是把c2集合的全部数据倒入到c1集合中去。泛型类型要一致
+    System.out.println(c1);     // [java1, java2, java3, java4]
+    System.out.println(c2);     // [java3, java4]
+
+```
+
+### 2.1 集合转成数组
+
+`toArray()` 返回 `Object[]`。需要具体元素类型时，可以传入匹配的数组，例如 `toArray(new String[0])`，或在 Java 11 及以上使用 `toArray(String[]::new)`。转换得到的数组不会随着集合的增删而变化。引用类型元素仍指向原来的对象。
+
+```java
+public static void main(String[] args) {
+   
 
     // 7.public Object[] toArray()：把集合转换成数组
     Object[] arr = c.toArray();     // 可承接不同类型的元素
@@ -128,17 +145,8 @@ public static void main(String[] args) {
     String[] arr2 = c.toArray(new String[c.size()]);        // 转成字符串类型数组
     System.out.println(Arrays.toString(arr2));
 
-    System.out.println("--------------------------------------------");
-    // 把一个集合的全部数据倒入到另一个集合中去。
-    Collection<String> c1 = new ArrayList<>();
-    c1.add("java1");
-    c1.add("java2");
-    Collection<String> c2 = new ArrayList<>();
-    c2.add("java3");
-    c2.add("java4");
-    c1.addAll(c2); // 就是把c2集合的全部数据倒入到c1集合中去。
-    System.out.println(c1);
-    System.out.println(c2);
+    
+    
 }
 
 ```
