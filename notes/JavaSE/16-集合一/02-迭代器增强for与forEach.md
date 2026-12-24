@@ -29,6 +29,21 @@ Collection还没有关注索引问题，所以遍历方式里无普通for循环�
         // System.out.println(it.next()); // 出现异常的
     }
 ```
+使用循环结合迭代器自动遍历集合。
+```java
+Collection<String> c = new ArrayList<>();
+        c.add("赵敏");
+        c.add("小昭");
+        c.add("素素");
+        System.out.println(c);
+        // c = [赵敏, 小昭, 素素]
+
+while (it.hasNext()){
+    String ele = it.next();
+    System.out.println(ele);
+
+}
+```
 
 ## 2. 增强 for 遍历集合与数组
 
