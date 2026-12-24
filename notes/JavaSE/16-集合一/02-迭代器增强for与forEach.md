@@ -79,7 +79,7 @@ public static void main(String[] args) {
 
 ## 3. 将逐元素操作传给 forEach
 
-`Iterable.forEach(Consumer<? super E> action)` 将每个元素交给 `action.accept(...)`。打印时可以先写 `value -> System.out.println(value)`，再用 `System.out::println` 表达同一动作。如果要遇到某个元素就结束整次遍历，使用支持 `break` 的循环。Lambda 中的 `return` 只结束当前一次回调。
+`Iterable.forEach(Consumer<? super E> action)` forEach接收Consumer接口，先new一个创建匿名内部类将每个元素交给 `action.accept(...)`。打印时可以先写 `value -> System.out.println(value)`，再用 `System.out::println` 表达同一动作。如果要遇到某个元素就结束整次遍历，使用支持 `break` 的循环。Lambda 中的 `return` 只结束当前一次回调。
 
 ```java
 import java.util.Collection;
