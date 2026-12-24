@@ -82,3 +82,25 @@ public class HashMembershipDemo {
 ### 2.1 保持集合中的键稳定
 
 选择相同的业务字段实现 `equals` 和 `hashCode`。对象加入后如果参与哈希的字段发生变化，再用对象查找时可能得到另一个桶位置，导致 `contains` 或 `remove` 无法找到原元素。可以用 `final` 固定身份字段，或在修改前移除旧元素，修改后重新加入。
+
+## 3. hashSet去重机制
+HashSet默认不能对两个内容相同的不同对象进行去重。
+```java
+ public static void main(String[] args) {
+    Set<Student> students = new HashSet<>();
+    Student s1 = new Student("至尊宝", 28, 169.6);
+    Student s2 = new Student("蜘蛛精", 23, 169.6);
+    Student s3 = new Student("蜘蛛精", 23, 169.6);
+    System.out.println(s2.hashCode());
+    System.out.println(s3.hashCode());
+    Student s4 = new Student("牛魔王", 48, 169.6);
+    students.add(s1);
+    students.add(s2);
+    students.add(s3);
+    students.add(s4);
+    System.out.println(students);
+    }
+
+
+
+```
