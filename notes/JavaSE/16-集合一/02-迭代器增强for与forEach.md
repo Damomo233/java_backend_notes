@@ -49,6 +49,34 @@ while (it.hasNext()){
 
 `for (元素类型 变量 : 容器)` 将每次取得的元素交给循环变量。遍历 `Iterable` 时由 Java 使用迭代器，遍历数组时按索引读取。重新给循环变量赋值只改变局部变量。如果元素是可变对象，可以通过该变量调用对象方法修改对象状态。
 
+增强for可用于集合和数组，用于数组时相当于for循环的便捷写法。
+
+```java
+public static void main(String[] args) {
+        Collection<String> c = new ArrayList<>();
+        c.add("赵敏");
+        c.add("小昭");
+        c.add("素素");
+        c.add("灭绝");
+        System.out.println(c);
+        // c = [赵敏, 小昭, 素素, 灭绝]
+        //                      ele
+
+        // 使用增强for遍历集合或者数组。
+        for (String ele : c) {
+            System.out.println(ele);
+        }
+
+        String[] names = {"迪丽热巴", "古力娜扎", "稀奇哈哈"};
+        for (String name : names) {
+            System.out.println(name);
+        }
+
+    }
+
+```
+
+
 ## 3. 将逐元素操作传给 forEach
 
 `Iterable.forEach(Consumer<? super E> action)` 将每个元素交给 `action.accept(...)`。打印时可以先写 `value -> System.out.println(value)`，再用 `System.out::println` 表达同一动作。如果要遇到某个元素就结束整次遍历，使用支持 `break` 的循环。Lambda 中的 `return` 只结束当前一次回调。
