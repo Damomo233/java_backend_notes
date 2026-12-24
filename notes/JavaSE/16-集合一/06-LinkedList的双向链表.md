@@ -17,7 +17,16 @@ null ← [ A ] ⇄ [ B ] ⇄ [ C ] → null
 
 删除已找到的中间节点 `B` 时，将 `A.next` 接到 `C`，把 `C.prev` 接到 `A`。插入新节点时，需要更新新节点和两侧邻居的引用。添加或删除首尾元素时还要更新 `first` 或 `last`。空链表没有首尾节点，最后一个节点被移除后，两端都回到空状态。     
 
-总结：链表的搜索相对较慢，无论是根据index还是value因为都得从头/尾部开查，但对于靠近首尾的元素极快因为java的LinkedList是双向链表。增删较快。
+总结：链表的搜索相对较慢，无论是根据index还是value因为都得从头/尾部开查，但对于靠近首尾的元素极快因为java的LinkedList是双向链表。增删较快。     
+
+| 方法名称 | 说明 |
+|---|---|
+| `public void addFirst(E e)` | 在该列表开头插入指定的元素 |
+| `public void addLast(E e)` | 将指定的元素追加到此列表的末尾 |
+| `public E getFirst()` | 返回此列表中的第一个元素 |
+| `public E getLast()` | 返回此列表中的最后一个元素 |
+| `public E removeFirst()` | 从此列表中删除并返回第一个元素 |
+| `public E removeLast()` | 从此列表中删除并返回最后一个元素 |
 
 ## 2. 定位与增删的成本
 
