@@ -45,30 +45,8 @@ public static void main(String[] args) {
     }
 ```
 
-## 2. remove 的参数决定删除方式
 
-```java
-import java.util.ArrayList;
-import java.util.List;
-
-public class ListPositionsDemo {
-    public static void main(String[] args) {
-        List<Integer> numbers = new ArrayList<>(List.of(4, 2, 4));
-        numbers.add(1, 6);
-        System.out.println(numbers.set(0, 8));
-        System.out.println(numbers.remove(2));
-        System.out.println(numbers.remove(Integer.valueOf(4)));
-
-        for (int index = 0; index < numbers.size(); index++) {
-            System.out.println(index + " -> " + numbers.get(index));
-        }
-    }
-}
-```
-
-插入后列表是 `[4, 6, 2, 4]`。`set` 输出旧值 `4`，`remove(2)` 选中 `remove(int)`，删除索引 `2` 的值 `2`。`remove(Integer.valueOf(4))` 选中 `remove(Object)`，输出 `true`，最后逐行打印 `0 -> 8` 和 `1 -> 6`。
-
-## 3. 按遍历需求选择循环
+## 2. 按遍历需求选择循环
 
 | 需求 | 写法 |
 | --- | --- |
