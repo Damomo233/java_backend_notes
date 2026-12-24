@@ -86,27 +86,35 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 
-public class CollectionTraversalDemo {
-    public static void main(String[] args) {
-        Collection<String> names = List.of("甲", "乙", "丙");
-        Iterator<String> cursor = names.iterator();
-        while (cursor.hasNext()) {
-            String name = cursor.next();
-            if (name.equals("丙")) {
-                break;
-            }
-            System.out.print(name);
-        }
-        System.out.println();
+public static void main(String[] args) {
+        Collection<String> c = new ArrayList<>();
+        c.add("赵敏");
+        c.add("小昭");
+        c.add("殷素素");
+        c.add("周芷若");
+        System.out.println(c);
+        // [赵敏, 小昭, 殷素素, 周芷若]
+        //                     s
 
-        String[] codes = {"A", "B"};
-        for (String code : codes) {
-            System.out.print(code.toLowerCase());
-        }
-        System.out.println();
-        names.forEach(System.out::println);
+        // default void forEach(Consumer<? super T> action):  结合Lambda表达式遍历集合：
+//        c.forEach(new Consumer<String>() {
+//            @Override
+//            public void accept(String s) {
+//                System.out.println(s);
+//            }
+//        });
+//
+//        c.forEach((String s) -> {
+//                System.out.println(s);
+//        });
+//
+//        c.forEach(s  -> {
+//            System.out.println(s);
+//        });
+//
+//        c.forEach(s  -> System.out.println(s) );
+
+        c.forEach(System.out::println );
     }
-}
 ```
 
-第一行输出 `甲乙`，第二行输出 `ab`，最后三行依次输出 `甲`、`乙`、`丙`。迭代器的提前退出只影响当前游标，`forEach` 会从集合开头另行遍历。遍历的顺序取决于具体集合，使用 `HashSet` 时应避免依赖某次运行的打印顺序。
