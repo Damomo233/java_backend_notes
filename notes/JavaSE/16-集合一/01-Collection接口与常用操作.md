@@ -7,6 +7,37 @@
 
 ## 1. 用集合保存一批元素
 
+## Java 集合框架
+
+```mermaid
+flowchart TD
+    A["Java 集合框架"] --> B["Map"]
+    A --> C["Collection"]
+
+    B --> D["ConcurrentHashMap"]
+    B --> E["TreeMap"]
+    B --> F["HashMap"]
+    F --> G["LinkedHashMap"]
+
+    C --> H["Set"]
+    C --> I["List"]
+    C --> J["Queue"]
+
+    H --> K["HashSet"]
+    H --> L["TreeSet"]
+    K --> M["LinkedHashSet"]
+
+    I --> N["ArrayList"]
+    I --> O["LinkedList"]
+
+    J --> P["Deque"]
+    J --> Q["PriorityQueue"]
+
+    P --> O
+    P --> R["ArrayDeque"]
+
+    classDef default fill:#032b4e,stroke:#16436a,color:#a8d5ff,stroke-width:1px,rx:10px,ry:10px;
+```
 
 
 **集合框架（Collections Framework）** 用接口描述数据如何组织，再由不同的实现类决定存储方式与操作成本。数组创建后长度固定，`ArrayList` 等可变集合则可以随增删改变元素数量。
