@@ -125,7 +125,7 @@ public static void main(String[] args) {
     Object[] arr = c.toArray();     // 可承接不同类型的元素
     System.out.println(Arrays.toString(arr));
 
-    String[] arr2 = c.toArray(new String[c.size()]);
+    String[] arr2 = c.toArray(new String[c.size()]);        // 转成字符串类型数组
     System.out.println(Arrays.toString(arr2));
 
     System.out.println("--------------------------------------------");
