@@ -88,32 +88,57 @@ public class CollectionTest1 {
 | `size()`、`isEmpty()` | 返回元素个数，或判断集合是否为空 |
 | `clear()` | 清空当前集合 |
 
-### 2.1 转成数组
+### 2.1 集合转成数组
 
 `toArray()` 返回 `Object[]`。需要具体元素类型时，可以传入匹配的数组，例如 `toArray(new String[0])`，或在 Java 11 及以上使用 `toArray(String[]::new)`。转换得到的数组不会随着集合的增删而变化。引用类型元素仍指向原来的对象。
 
 ```java
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.List;
+public static void main(String[] args) {
+    Collection<String> c = new ArrayList<>(); // 多态写法
+    // 1.public boolean add(E e)：添加元素, 添加成功返回true。
+    c.add("java1");
+    c.add("java1");
+    c.add("java2");
+    c.add("java2");
+    c.add("java3");
+    System.out.println(c);
 
-public class CollectionOperationsDemo {
-    public static void main(String[] args) {
-        Collection<String> cities = new ArrayList<>(List.of("苏州", "苏州", "南京"));
-        System.out.println(cities.remove("苏州"));
-        Collection<String> incoming = List.of("杭州", "宁波");
-        cities.addAll(incoming);
+    // 2.public void clear()：清空集合的元素。
+    //c.clear();
+    //System.out.println(c);
 
-        Object[] snapshot = cities.toArray();
-        String[] names = cities.toArray(String[]::new);
-        cities.clear();
+    // 3.public boolean isEmpty()：判断集合是否为空 是空返回true,反之。
+    System.out.println(c.isEmpty()); // false
 
-        System.out.println(Arrays.toString(snapshot));
-        System.out.println(Arrays.toString(names));
-        System.out.println(cities.isEmpty());
-    }
+    // 4.public int size()：获取集合的大小。
+    System.out.println(c.size());
+
+    // 5.public boolean contains(Object obj)：判断集合中是否包含某个元素。
+    System.out.println(c.contains("java1")); // true
+    System.out.println(c.contains("Java1")); // false
+
+    // 6.public boolean remove(E e)：删除某个元素:如果有多个重复元素默认删除前面的第一个！
+    System.out.println(c.remove("java1"));
+    System.out.println(c);
+
+    // 7.public Object[] toArray()：把集合转换成数组
+    Object[] arr = c.toArray();     // 可承接不同类型的元素
+    System.out.println(Arrays.toString(arr));
+
+    String[] arr2 = c.toArray(new String[c.size()]);
+    System.out.println(Arrays.toString(arr2));
+
+    System.out.println("--------------------------------------------");
+    // 把一个集合的全部数据倒入到另一个集合中去。
+    Collection<String> c1 = new ArrayList<>();
+    c1.add("java1");
+    c1.add("java2");
+    Collection<String> c2 = new ArrayList<>();
+    c2.add("java3");
+    c2.add("java4");
+    c1.addAll(c2); // 就是把c2集合的全部数据倒入到c1集合中去。
+    System.out.println(c1);
+    System.out.println(c2);
 }
-```
 
-先输出 `true`，两份数组都显示 `[苏州, 南京, 杭州, 宁波]`，最后输出 `true`。删除只处理一个苏州，`addAll` 把源集合中的元素逐一加入目标集合，`clear` 只清空目标集合。这里通过 `new ArrayList<>(...)` 创建了可变副本，直接对 `List.of(...)` 的结果调用修改方法会抛出 `UnsupportedOperationException`。
+```
