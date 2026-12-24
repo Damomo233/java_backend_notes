@@ -120,3 +120,5 @@ public class Student implements Comparable<Student>{
 
 
 ```
+
+如果希望HashSet能判定两个内容一样的对象是重复的，必须重写hashcode()和equals()方法
