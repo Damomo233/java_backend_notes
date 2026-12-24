@@ -10,7 +10,18 @@
 **哈希值（Hash Code）** 是 `hashCode()` 返回的 `int`。java所有对象都可以调用Object类下的hashcode方法。同一个对象参与判等的信息保持不变时，多次调用应返回相同值。两个相等的对象必须有相同哈希值。两个不同对象可能有相同哈希值，称为**哈希冲突（Hash Collision）**。
 
 ```java
+public static void main(String[] args) {
+        Student s1 = new Student("蜘蛛精",25, 169.5);
+        Student s2 = new Student("紫霞",22, 166.5);
+        System.out.println(s1.hashCode());      // -281121023
+        System.out.println(s1.hashCode());      // -281121023
+        System.out.println(s2.hashCode());      // 2072149404
 
+        String str1 = new String("abc");
+        String str2 = new String("acD");
+        System.out.println(str1.hashCode());   // 96354
+        System.out.println(str2.hashCode());   // 96354
+    }
 ```
 
 `HashSet` 使用 `HashMap` 存储元素，将元素作为内部映射的键。以 OpenJDK 17 为例，它对元素的哈希值做一次高位混合，然后结合当前数组长度定位桶。桶中有候选时，实现会检查哈希并比较引用或调用 `equals`。定位相同桶的不同元素可以共存，只有匹配到相等元素才拒绝重复加入。
