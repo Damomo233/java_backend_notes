@@ -56,3 +56,36 @@ public static void main(String[] args) {
 | 对所有元素执行一个动作 | `list.forEach(action)` |
 
 `ArrayList` 适合按索引循环。`LinkedList` 每次 `get(i)` 都要沿链接定位，完整扫描优先使用增强 `for` 或迭代器。
+
+```java
+public static void main(String[] args) {
+    List<String> list = new ArrayList<>();
+    list.add("糖宝宝");
+    list.add("蜘蛛精");
+    list.add("至尊宝");
+
+    //（1）for循环
+    for (int i = 0; i < list.size(); i++) {
+        // i = 0 1 2
+        String s = list.get(i);
+        System.out.println(s);
+    }
+
+    //（2）迭代器。
+    Iterator<String> it = list.iterator();
+    while (it.hasNext()) {
+        System.out.println(it.next());
+    }
+
+    //（3）增强for循环（foreach遍历）
+    for (String s : list) {
+        System.out.println(s);
+    }
+
+    //（4）JDK 1.8开始之后的Lambda表达式
+    list.forEach(s -> {
+        System.out.println(s);
+    });
+}
+
+```
