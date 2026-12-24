@@ -28,6 +28,7 @@
 - [JavaSE 基础加强 Day10 · XML 属性文件与日志](notes/JavaSE/README.md#javase-基础加强-day10)
 - [JavaSE 基础加强 Day11 · 多线程](notes/JavaSE/README.md#javase-基础加强-day11)
 - [JavaSE 基础加强 Day12 · 网络编程](notes/JavaSE/README.md#javase-基础加强-day12)
+- [JavaSE 基础加强 Day13 · JUnit 反射注解与动态代理](notes/JavaSE/README.md#javase-基础加强-day13)
 
 ## 主要学习来源
 
