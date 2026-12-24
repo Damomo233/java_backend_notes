@@ -54,3 +54,5 @@ public class ArrayListGrowthDemo {
 | `contains(o)`、`indexOf(o)` | 最坏 `O(n)` | 按值顺序扫描 |
 
 **摊还（Amortized）** 表示一串连续操作的总成本平均到每一步。数组按比例增长，历次复制的元素总量与最终元素数同阶，因此连续追加 `n` 个元素的总成本为 `O(n)`。
+
+总结： Arraylist根据index查元素很快，但增删改都很慢。按照内容查也很慢。
