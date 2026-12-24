@@ -11,7 +11,7 @@
 
 | 类型 | 数据组织 | 常见实现 |
 | --- | --- | --- |
-| `Collection<E>` | 每次处理一个元素。`List` 维护位置并允许重复，`Set` 约束元素唯一性 | `ArrayList`、`LinkedList`、`HashSet`、`LinkedHashSet`、`TreeSet` |
+| `Collection<E>` | 每次处理一个元素。`List` 有顺序，有索引，可重复，`Set` 约束元素唯一性 | `ArrayList`、`LinkedList`、`HashSet`、`LinkedHashSet`、`TreeSet` |
 | `Map<K, V>` | 每个键对应一个值，键在映射中唯一 | `HashMap`、`LinkedHashMap`、`TreeMap` |
 
 `Map` 属于集合框架，和 `Collection` 是独立接口。`Collection<String> words = new ArrayList<>();` 让编译器只暴露 `Collection` 的方法。`words.add("Java")` 可以调用，按索引的 `words.get(0)` 则需要 `List` 类型的引用。泛型参数使用引用类型，存整数可以写成 `Collection<Integer>`，加入 `int` 时会自动装箱。
