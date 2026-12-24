@@ -98,9 +98,25 @@ HashSet默认不能对两个内容相同的不同对象进行去重。
     students.add(s2);
     students.add(s3);
     students.add(s4);
-    System.out.println(students);
+    System.out.println(students);       
     }
 
+
+public class Student implements Comparable<Student>{
+    private String name;
+    private int age;
+    private double height;
+
+    @Override
+    public String toString() {
+        return "Student{" +
+                "name='" + name + '\'' +
+                ", age=" + age +
+                ", height=" + height +
+                '}';
+    }
+
+}
 
 
 ```
