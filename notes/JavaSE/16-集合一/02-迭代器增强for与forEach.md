@@ -29,7 +29,7 @@ Collection还没有关注索引问题，所以遍历方式里无普通for循环�
         // System.out.println(it.next()); // 出现异常的
     }
 ```
-使用循环结合迭代器自动遍历集合。
+使用循环结合迭代器自动遍历集合。注意取一个数打印一次，不要取两遍it.next()，非next()倍数个的元素会越界
 ```java
 Collection<String> c = new ArrayList<>();
         c.add("赵敏");
