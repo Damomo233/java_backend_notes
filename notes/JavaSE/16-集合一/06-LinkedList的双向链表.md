@@ -7,7 +7,7 @@
 
 ## 1. 节点通过引用相连
 
-**单向链表（Singly Linked List）** 的节点保存元素和下一个节点的引用。**双向链表（Doubly Linked List）** 又为每个节点增加前一个节点的引用，从而可以向两个方向遍历。`LinkedList` 还保有首、尾节点引用。
+**单向链表（Singly Linked List）** 的节点保存元素和下一个节点的引用。**双向链表（Doubly Linked List）** 又为每个节点增加前一个节点的引用，从而可以向两个方向遍历（上一个元素地址 + value + 下一个元素地址）。`LinkedList` 还保有首、尾节点引用。
 
 ```text
 first                         last
