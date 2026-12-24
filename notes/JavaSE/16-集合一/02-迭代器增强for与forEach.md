@@ -8,7 +8,27 @@
 ## 1. 迭代器逐个读取元素
 Collection还没有关注索引问题，所以遍历方式里无普通for循环。
 
-**迭代器（Iterator）** 维护一次遍历的当前位置。集合通过 `iterator()` 返回游标对象，新游标从首个可读元素之前开始。`hasNext()` 只检查后面是否还有元素，`next()` 取出后移到下一个位置。空集合上 `hasNext()` 立即返回 `false`，耗尽后继续 `next()` 会抛出 `NoSuchElementException`。循环体里无意中调用两次 `next()` 会跳过元素，还可能在尾部越界。
+**迭代器（Iterator）** 维护一次遍历的当前位置。集合通过 `iterator()` 返回游标对象，新游标从首个可读元素之前开始。`hasNext()` 只检查后面是否还有元素，`next()` 取出后移到下一个位置。空集合上 `hasNext()` 立即返回 `false`，耗尽后继续 `next()` 会抛出 `NoSuchElementException`。循环体里无意中调用两次 `next()` 会跳过元素，还可能在尾部越界。      
+
+```java
+    public static void main(String[] args) {
+        Collection<String> c = new ArrayList<>();
+        c.add("赵敏");
+        c.add("小昭");
+        c.add("素素");
+        System.out.println(c);
+        // c = [赵敏, 小昭, 素素]
+        //                       it
+
+        // 使用迭代器遍历集合
+        // 1、从集合对象中获取迭代器对象。
+        Iterator<String> it = c.iterator();
+       System.out.println(it.next());       // 赵敏
+       System.out.println(it.next());       // ...
+       System.out.println(it.next());
+        // System.out.println(it.next()); // 出现异常的
+    }
+```
 
 ## 2. 增强 for 遍历集合与数组
 
