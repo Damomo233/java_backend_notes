@@ -98,7 +98,7 @@ HashSet默认不能对两个内容相同的不同对象进行去重。
     students.add(s2);
     students.add(s3);
     students.add(s4);
-    System.out.println(students);       
+    System.out.println(students);       // [Student{name='蜘蛛精'... }, Student{name='蜘蛛精'...}, Student{name='至尊宝'...}, Student{name='牛魔王'...}]     
     }
 
 
