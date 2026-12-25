@@ -144,6 +144,7 @@ public static void main(String[] args) {
 
     String[] arr2 = c.toArray(new String[c.size()]);        // 转成字符串类型数组
     System.out.println(Arrays.toString(arr2));
+
    
 }
 
