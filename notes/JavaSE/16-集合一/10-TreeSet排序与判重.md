@@ -27,35 +27,30 @@ import java.util.Comparator;
 import java.util.Set;
 import java.util.TreeSet;
 
-public class SortedMembersDemo {
-    record Member(String id, int points) implements Comparable<Member> {
-        @Override
-        public int compareTo(Member other) {
-            int byId = id.compareTo(other.id());
-            return byId != 0 ? byId : Integer.compare(points, other.points());
-        }
+public class Student implements Comparable<Student>{
+    private String name;
+    private int age;
+    private double height;
+
+    // this  o
+    @Override
+    public int compareTo(Student o) {
+        // 如果认为左边对象大于右边对象返回正整数
+        // 如果认为左边对象小于右边对象返回负整数
+        // 如果认为左边对象等于右边对象返回0
+        // 需求：按照年龄升序排序、
+        return this.age - o.age;
     }
 
-    public static void main(String[] args) {
-        Member first = new Member("B", 80);
-        Member second = new Member("A", 80);
-        Member third = new Member("C", 95);
-
-        Set<Member> natural = new TreeSet<>(Set.of(first, second, third));
-        natural.forEach(member -> System.out.print(member.id()));
-        System.out.println();
-
-        Comparator<Member> byPoints = Comparator.comparingInt(Member::points).reversed();
-        Set<Member> collapsed = new TreeSet<>(byPoints);
-        collapsed.add(first);
-        System.out.println(collapsed.add(second));
-
-        Set<Member> ranking = new TreeSet<>(byPoints.thenComparing(Member::id));
-        ranking.addAll(natural);
-        ranking.forEach(member -> System.out.print(member.id()));
-        System.out.println();
+    public Student() {
     }
-}
+
+    public Student(String name, int age, double height) {
+        this.name = name;
+        this.age = age;
+        this.height = height;
+    }
+}    
 ```
 
 自然顺序输出 `ABC`。只比较积分时，两位 `80` 分成员比较结果为 `0`，第二次添加输出 `false`。补充编号作为同分时的比较条件后，排行榜输出 `CAB`。
