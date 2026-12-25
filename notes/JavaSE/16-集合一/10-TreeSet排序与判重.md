@@ -64,7 +64,7 @@ public static void main(String[] args) {
                return Double.compare(o1.getHeight() , o2.getHeight());
            }
        });
-        Set<Student> students = new TreeSet<>(( o1,  o2) ->  Double.compare(o1.getHeight() , o2.getHeight()));
+        
         students.add(new Student("蜘蛛精",23, 169.8));
         students.add(new Student("紫霞",22, 169.8));
         students.add(new Student("至尊宝",26, 165.5));
@@ -76,10 +76,6 @@ public static void main(String[] args) {
 简化写法    
 
 ```java
-[Student{name='至尊宝', age=26, height=165.5}, Student{name='蜘蛛精', age=23, height=169.8}, Student{name='牛魔王', age=22, height=183.5}]
-
+Set<Student> students = new TreeSet<>(( o1,  o2) ->  Double.compare(o1.getHeight() , o2.getHeight()));
 ```
 
-### 2.1 比较规则的边界
-
-为了遵守 `Set` 的相等约定，让比较结果为 `0` 与 `equals` 一致。只比较积分会使不同成员共享同一个树节点，`contains` 也会把同分成员视作已存在。参与排序的字段在元素留在树中时应保持稳定，否则原位置可能与新顺序不符。自然顺序下 `null` 无法比较，若确实要容纳 `null`，可以明确传入支持它的比较器，例如 `Comparator.nullsFirst(Comparator.naturalOrder())`。
