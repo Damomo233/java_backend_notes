@@ -52,29 +52,33 @@ public class Student implements Comparable<Student>{
     }
 }    
 ```
-方法2：注意，有多个比较器时，TreeSet**就近**选择自己**自带**的比较器对象进行排序 
+方法2：注意，有多个比较器时，TreeSet**就近**选择自己**自带**的比较器对象进行排序;当要比较的字段相同时会舍弃后来相同字段所属对象
 ```java
 public static void main(String[] args) {
 
-        // 
-//        Set<Student> students = new TreeSet<>(new Comparator<Student>() {
-//            @Override
-//            public int compare(Student o1, Student o2) {
-//                // 需求：按照身高升序排序
-//                return Double.compare(o1.getHeight() , o2.getHeight());
-//            }
-//        });
+        
+       Set<Student> students = new TreeSet<>(new Comparator<Student>() {
+           @Override
+           public int compare(Student o1, Student o2) {
+               // 需求：按照身高升序排序
+               return Double.compare(o1.getHeight() , o2.getHeight());
+           }
+       });
         Set<Student> students = new TreeSet<>(( o1,  o2) ->  Double.compare(o1.getHeight() , o2.getHeight()));
-        students.add(new Student("蜘蛛精",23, 169.7));
+        students.add(new Student("蜘蛛精",23, 169.8));
         students.add(new Student("紫霞",22, 169.8));
         students.add(new Student("至尊宝",26, 165.5));
         students.add(new Student("牛魔王",22, 183.5));
-        System.out.println(students);
+        System.out.println(students);   // [Student{name='至尊宝'...}, Student{name='蜘蛛精'...height=169.8}, Student{name='牛魔王'...}]
     }
 
 ```
+简化写法    
 
-自然顺序输出 `ABC`。只比较积分时，两位 `80` 分成员比较结果为 `0`，第二次添加输出 `false`。补充编号作为同分时的比较条件后，排行榜输出 `CAB`。
+```java
+[Student{name='至尊宝', age=26, height=165.5}, Student{name='蜘蛛精', age=23, height=169.8}, Student{name='牛魔王', age=22, height=183.5}]
+
+```
 
 ### 2.1 比较规则的边界
 
