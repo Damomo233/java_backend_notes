@@ -124,5 +124,20 @@ public class Student implements Comparable<Student>{
 如果希望HashSet能判定两个内容一样的对象是重复的，必须重写hashcode()和equals()方法：右键 → generator → hashcode + equals，一直next
 
 ```java
+    // 只要两个对象内容一样就返回true
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Student student = (Student) o;
+        return age == student.age && Double.compare(student.height, height) == 0 && Objects.equals(name, student.name);
+    }
 
+    // 只要两个对象内容一样，返回的哈希值就是一样的。
+    @Override
+    public int hashCode() {
+        // 姓名 年龄 身高计算哈希值的
+        return Objects.hash(name, age, height);
+    }
+    
 ```
