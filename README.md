@@ -29,6 +29,7 @@
 - [JavaSE 基础加强 Day11 · 多线程](notes/JavaSE/README.md#javase-基础加强-day11)
 - [JavaSE 基础加强 Day12 · 网络编程](notes/JavaSE/README.md#javase-基础加强-day12)
 - [JavaSE 基础加强 Day13 · JUnit 反射注解与动态代理](notes/JavaSE/README.md#javase-基础加强-day13)
+- [JavaSE 基础加强 Day13 期末考试 · 期末综合练习](notes/JavaSE/README.md#javase-基础加强-day13-期末考试)
 
 ## 主要学习来源
 
