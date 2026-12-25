@@ -17,7 +17,10 @@
 
 ## 2. 设置自然顺序或集合专用顺序
 
-类实现 `Comparable<T>` 并重写 `compareTo` 后，可以用无参构造的 `TreeSet` 采用自然顺序。创建集合时显式传入 `Comparator` 会使用该比较器。数值比较优先使用 `Integer.compare`、`Double.compare` 或 `comparingInt`，以免做差发生溢出或丢失精度。元素必须能按所选规则互相比较。
+方法1：类实现 `Comparable<T>` 并重写 `compareTo` 后，可以用无参构造的 `TreeSet` 采用自然顺序。
+方法2：调用`TreeSet`集合有参构造器，可以设置`Comparator`对象，用于指定比较规则。
+
+数值比较优先使用 `Integer.compare`、`Double.compare` 或 `comparingInt`，以免做差发生溢出或丢失精度。元素必须能按所选规则互相比较。
 
 ```java
 import java.util.Comparator;
