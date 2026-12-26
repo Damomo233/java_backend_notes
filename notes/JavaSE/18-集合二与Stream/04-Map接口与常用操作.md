@@ -122,12 +122,12 @@ public class MapTest2 {
         System.out.println(map.containsValue("2")); // false
 
         // 9.public Set<K> keySet(): 获取Map集合的全部键。
-        Set<String> keys = map.keySet();
-        System.out.println(keys);
+        Set<String> keys = map.keySet();    
+        System.out.println(keys);       // [null, Java, 手机]
 
         // 10.public Collection<V> values(); 获取Map集合的全部值。
-        Collection<Integer> values = map.values();
-        System.out.println(values);
+        Collection<Integer> values = map.values();  
+        System.out.println(values);     // 
 
         // 11.把其他Map集合的数据倒入到自己集合中来。(拓展)
         Map<String, Integer> map1 = new HashMap<>();
