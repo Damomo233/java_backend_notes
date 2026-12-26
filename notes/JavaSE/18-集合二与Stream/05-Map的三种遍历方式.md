@@ -16,40 +16,37 @@
 
 `forEach` 中的双参数 Lambda 实现 `BiConsumer.accept(k, v)`。`Map` 的默认实现以键值对为单位，具体实现类可以覆盖默认方法。只需处理值时可以直接遍历 `values()`。
 
-## 2. 对同一张映射表遍历
+## 2. 不同方式的遍历
 
+增强for循环遍历keyset
 ```java
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-
-class DeliveryTraversal {
+public class MapTest1 {
     public static void main(String[] args) {
-        Map<String, Integer> boxes = new LinkedHashMap<>();
-        boxes.put("东站", 2);
-        boxes.put("西站", 0);
-        Set<String> liveKeys = boxes.keySet();
+        // 准备一个Map集合。
+        Map<String, Double> map = new HashMap<>();
+        map.put("蜘蛛精", 162.5);
+        map.put("蜘蛛精", 169.8);
+        map.put("紫霞", 165.8);
+        map.put("至尊宝", 169.5);
+        map.put("牛魔王", 183.6);
+        System.out.println(map);
+        // map = {蜘蛛精=169.8, 牛魔王=183.6, 至尊宝=169.5, 紫霞=165.8}
 
-        for (String station : liveKeys) {
-            System.out.println(station + "=" + boxes.get(station));
+        // 1、获取Map集合的全部键
+        Set<String> keys = map.keySet();
+        // System.out.println(keys);
+        // [蜘蛛精, 牛魔王, 至尊宝, 紫霞]
+        //         key
+        // 2、遍历全部的键，根据键获取其对应的值
+        for (String key : keys) {
+            // 根据键获取对应的值
+            double value = map.get(key);
+            System.out.println(key + "=====>" + value);
         }
-
-        for (Iterator<Map.Entry<String, Integer>> it = boxes.entrySet().iterator();
-                it.hasNext(); ) {
-            Map.Entry<String, Integer> entry = it.next();
-            if (entry.getValue() == 0) {
-                it.remove();
-            }
-        }
-
-        boxes.forEach((station, count) -> System.out.println(station + " 剩余 " + count));
-        System.out.println(liveKeys);
     }
 }
 ```
 
-实测先输出 `东站=2` 和 `西站=0`。删除零件数的记录后，`forEach` 仅输出 `东站 剩余 2`，原来取得的键视图也变为 `[东站]`。
 
 ### 2.1 视图随原 Map 变化
 
