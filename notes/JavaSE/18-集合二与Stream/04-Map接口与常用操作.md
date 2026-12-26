@@ -127,7 +127,7 @@ public class MapTest2 {
 
         // 10.public Collection<V> values(); 获取Map集合的全部值。
         Collection<Integer> values = map.values();  
-        System.out.println(values);     // 
+        System.out.println(values);     //  [null, 2, 2]
 
         // 11.把其他Map集合的数据倒入到自己集合中来。(拓展)
         Map<String, Integer> map1 = new HashMap<>();
@@ -137,8 +137,8 @@ public class MapTest2 {
         map2.put("java3",  10);
         map2.put("java2",  222);
         map1.putAll(map2); // putAll：把map2集合中的元素全部倒入一份到map1集合中去。
-        System.out.println(map1);
-        System.out.println(map2);
+        System.out.println(map1);       // {java3=10, java2=222, java1=10}， 后来的java2覆盖了前面的
+        System.out.println(map2);       // 
     }
 }    
 ```
