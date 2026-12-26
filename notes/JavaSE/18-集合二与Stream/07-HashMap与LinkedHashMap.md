@@ -38,6 +38,19 @@ OpenJDK 17 的 `HashMap` 使用桶数组，桶内可以是链表，在容量和�
     }
 ```
 
+```java
+public class Test1HashMap {
+    public static void main(String[] args) {
+        Map<Student, String> map = new HashMap<>();
+        map.put(new Student("蜘蛛精", 25, 168.5), "盘丝洞");
+        map.put(new Student("蜘蛛精", 25, 168.5), "水帘洞");
+        map.put(new Student("至尊宝", 23, 163.5), "水帘洞");
+        map.put(new Student("牛魔王", 28, 183.5), "牛头山");
+        System.out.println(map);        // 
+    }
+}
+```
+
 ## 2. LinkedHashMap 如何记录顺序
 
 `LinkedHashMap` 在哈希表之外，用一条贯穿条目的双向链表维护迭代次序。默认按首次插入顺序遍历，更新已有键的值会保留它的位置。选择访问顺序后，访问已有映射会把条目移向最近访问的一端。
