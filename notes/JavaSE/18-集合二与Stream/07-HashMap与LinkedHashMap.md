@@ -56,33 +56,19 @@ public class Test1HashMap {
 `LinkedHashMap` 在哈希表之外，用一条贯穿条目的双向链表维护迭代次序。默认按首次插入顺序遍历，更新已有键的值会保留它的位置。选择访问顺序后，访问已有映射会把条目移向最近访问的一端。
 
 ```java
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.Map;
-
-class KeyOrder {
-    record DeviceKey(String site, int serial) {}
-
+ipublic class Test2LinkedHashMap {
     public static void main(String[] args) {
-        Map<DeviceKey, String> states = new HashMap<>();
-        states.put(new DeviceKey("北站", 8), "待检");
-        System.out.println(states.put(new DeviceKey("北站", 8), "正常"));
-        System.out.println(states.size());
-
-        Map<String, Integer> inserted = new LinkedHashMap<>();
-        Map<String, Integer> accessed = new LinkedHashMap<>(16, 0.75f, true);
-        for (Map<String, Integer> map : java.util.List.of(inserted, accessed)) {
-            map.put("A", 1);
-            map.put("B", 2);
-            map.put("C", 3);
-            map.get("A");
-            System.out.println(map.keySet());
-        }
+        // Map<String, Integer> map = new HashMap<>();    //  按照键 无序，不重复，无索引。
+        LinkedHashMap<String, Integer> map = new LinkedHashMap<>(); //  按照键 有序，不重复，无索引。
+        map.put("手表", 100);
+        map.put("手表", 220);
+        map.put("手机", 2);
+        map.put("Java", 2);
+        map.put(null, null);
+        System.out.println(map);        // {手表=220, 手机=2, Java=2, null=null}，key只能有一个
     }
 }
 ```
-
-实测依次输出 `待检`、`1`、`[A, B, C]` 和 `[B, C, A]`。两个独立创建的 `DeviceKey` 值相等，第二次写入改动旧条目。访问顺序模式下，`get("A")` 影响迭代顺序。在该模式中遍历时，对同一 Map 调用 `get` 也可能造成结构变动。
 
 | 实现 | 键如何查找 | 迭代顺序 |
 |---|---|---|
