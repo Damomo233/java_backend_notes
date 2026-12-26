@@ -56,26 +56,25 @@ flowchart TD
 | `clear()`、`isEmpty()` | 清空映射、判断映射是否为空 |
 
 ```java
-import java.util.LinkedHashMap;
-import java.util.Map;
-
-class InventoryLookup {
+public class MapTest1 {
     public static void main(String[] args) {
-        Map<String, Integer> stock = new LinkedHashMap<>();
-        stock.put("A12", 4);
-        System.out.println(stock.put("A12", 7)); // 返回修改前的库存
-        stock.put("B30", null);                  // 商品已登记，库存未知
+        // Map<String, Integer> map = new HashMap<>(); // 一行经典代码。 按照键 无序，不重复，无索引。
+        Map<String, Integer> map = new LinkedHashMap<>(); // 有序，不重复，无索引。
+        map.put("手表", 100);
+        map.put("手表", 220); // 后面重复的数据会覆盖前面的数据（键）
+        map.put("手机", 2);
+        map.put("Java", 2);
+        map.put(null, null);
+        System.out.println(map);
 
-        System.out.println(stock.get("B30"));
-        System.out.println(stock.containsKey("B30"));
-        System.out.println(stock.getOrDefault("B30", 0));
-        System.out.println(stock.getOrDefault("C41", 0));
-
-        stock.putAll(Map.of("A12", 9));
-        System.out.println(stock.remove("A12"));
-        System.out.println(stock.size());
+        Map<Integer, String> map1 = new TreeMap<>(); // 可排序，不重复，无索引
+        map1.put(23, "Java");
+        map1.put(23, "MySQL");
+        map1.put(19, "李四");
+        map1.put(20, "王五");
+        System.out.println(map1);
     }
-}
+}    
 ```
 
 实测依次输出 `4`、`null`、`true`、`null`、`0`、`9`、`1`。`LinkedHashMap` 允许空值，`Map.of(...)` 创建的映射只接受非空键和值，而且禁止写入。
