@@ -8,9 +8,39 @@
 
 ## 1. 用键查找值
 
+### 1.1 Map 集合体系结构
+
+```mermaid
+flowchart TD
+    A["Map&lt;K, V&gt;"] --> B["HashMap&lt;K, V&gt;"]
+    A --> C["..."]
+    A --> D["TreeMap&lt;K, V&gt;"]
+    B --> E["LinkedHashMap&lt;K, V&gt;"]
+
+    classDef interfaceStyle fill:#E3F2FD,stroke:#2196F3,stroke-width:2px,color:#000
+    classDef implementationStyle fill:#FFEBEE,stroke:#E57373,stroke-width:2px,color:#000
+
+    class A interfaceStyle
+    class B,C,D,E implementationStyle
+```
+
+- 🔵 蓝色：接口（Interface）
+- 🔴 红色：实现类（Implementation Class）
+- `K`：Key，键的类型
+- `V`：Value，值的类型
+
 **映射（Map）** 是双列集合，表示把一个键关联到一个值，又称作**键值对集合**，输出格式为{key1 = val1，key2 = val2...}。例如 `Map<String, Integer>` 可以把商品编号关联到库存。相同键最多有一个关联值，所有键不能重复，不同键可以关联相同库存。`size()` 返回当前映射条数，`get(key)` 按键查找。
 
 `Map<K, V>` 提供共用操作。哈希表、插入顺序和键排序由实现决定。声明 `Map<String, Integer> stock = new LinkedHashMap<>()` 时，左边给出键值类型，右边决定迭代时的顺序。
+
+### 1.2 Map 集合体系的特点
+
+
+| 集合 | 有序性 | 键可否重复 | 值可否重复 | 有无索引 | 底层结构 |
+|---|---|---|---|---|---|
+| **HashMap**（最常用） | 无序 | 不可重复 | 可重复 | 无索引 | 数组 + 链表 + 红黑树 |
+| **LinkedHashMap** | 有序（默认按插入顺序） | 不可重复 | 可重复 | 无索引 | 哈希表 + 双向链表 |
+| **TreeMap** | 默认按键的自然顺序升序排列 | 不可重复 | 可重复 | 无索引 | 红黑树 |
 
 ## 2. 新增、覆盖和查询
 
