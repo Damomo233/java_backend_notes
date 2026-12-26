@@ -26,13 +26,6 @@ public class StreamTest1 {
         //          name
 
         // 找出姓张，且是3个字的名字，存入到一个新集合中去。
-        List<String> list = new ArrayList<>();
-        for (String name : names) {
-            if(name.startsWith("张") && name.length() == 3){
-                list.add(name);
-            }
-        }
-        System.out.println(list);
 
         // 开始使用Stream流来解决这个需求。
         List<String> list2 = names.stream().filter(s -> s.startsWith("张"))
