@@ -65,19 +65,17 @@ public class MapTest1 {
         map.put("手机", 2);
         map.put("Java", 2);
         map.put(null, null);
-        System.out.println(map);
+        System.out.println(map);        // {手表=220, 手机=2, Java=2, null=null}
 
         Map<Integer, String> map1 = new TreeMap<>(); // 可排序，不重复，无索引
         map1.put(23, "Java");
         map1.put(23, "MySQL");
         map1.put(19, "李四");
         map1.put(20, "王五");
-        System.out.println(map1);
+        System.out.println(map1);     
     }
 }    
 ```
-
-实测依次输出 `4`、`null`、`true`、`null`、`0`、`9`、`1`。`LinkedHashMap` 允许空值，`Map.of(...)` 创建的映射只接受非空键和值，而且禁止写入。
 
 ### 2.1 缺键和已登记但未知
 
