@@ -46,7 +46,7 @@ public class Test1HashMap {
         map.put(new Student("蜘蛛精", 25, 168.5), "水帘洞");
         map.put(new Student("至尊宝", 23, 163.5), "水帘洞");
         map.put(new Student("牛魔王", 28, 183.5), "牛头山");
-        System.out.println(map);        // 
+        System.out.println(map);        // 按照age重写equals，age相同就舍弃到最后一个，所以蜘蛛精只有 Student{name='蜘蛛精', age=25, height=168.5}=水帘洞}
     }
 }
 ```
