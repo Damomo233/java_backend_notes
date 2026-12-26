@@ -17,36 +17,32 @@
 中间操作通常在调用时组装管道。到终结操作启动时，流根据需要从源中读取元素并执行计算。对于有遇见顺序的来源，例如列表，单线程筛选和收集可以保留相对顺序。
 
 ```java
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
-
-class StreamSources {
+public class StreamTest1 {
     public static void main(String[] args) {
-        List<String> stations = List.of("北河站", "南湖站", "北", "北山站");
-        Stream<String> pipeline = stations.stream()
-                .filter(station -> station.startsWith("北"))
-                .filter(station -> station.length() == 3);
-        List<String> matches = pipeline.collect(Collectors.toList());
-        System.out.println(matches);
-        System.out.println(stations.size());
+        List<String> names = new ArrayList<>();
+        Collections.addAll(names, "张三丰","张无忌","周芷若","赵敏","张强");
+        System.out.println(names);
+        // names = [张三丰, 张无忌, 周芷若, 赵敏, 张强]
+        //          name
 
-        Map<String, Integer> boxes = Map.of("北河站", 6, "南湖站", 2);
-        long busy = boxes.entrySet().stream().filter(entry -> entry.getValue() >= 5).count();
-        System.out.println(busy);
+        // 找出姓张，且是3个字的名字，存入到一个新集合中去。
+        List<String> list = new ArrayList<>();
+        for (String name : names) {
+            if(name.startsWith("张") && name.length() == 3){
+                list.add(name);
+            }
+        }
+        System.out.println(list);
 
-        String[] tags = {"入库", "出库"};
-        int[] stock = {6, 2, 8};
-        System.out.println(Stream.of(tags).count());
-        System.out.println(Arrays.stream(stock).sum());
-        System.out.println(Stream.of(stock).count());
+        // 开始使用Stream流来解决这个需求。
+        List<String> list2 = names.stream().filter(s -> s.startsWith("张"))
+                .filter(a -> a.length()==3).collect(Collectors.toList());
+        System.out.println(list2);
     }
 }
 ```
 
-实测依次输出 `[北河站, 北山站]`、`4`、`1`、`2`、`16`、`1`。筛选后的元素存放在收集得到的列表中，原列表仍有四项。
+实测依次输出 `[北河站, 北山站]`、`4`、`1`、`2`、`16`、`1`。筛选后的元素存放在收集得到的列表中，原列表仍有四项
 
 ## 2. 选择与数据结构匹配的入口
 
