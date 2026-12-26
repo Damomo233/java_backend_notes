@@ -71,7 +71,7 @@ public static void main(String[] args) {
         map.put("马尔扎哈", 166.3);
         map.put("卡尔扎巴", 168.3);
 
-        Set<String> keys = map.keySet();
+        Set<String> keys = map.keySet();        // keySet取得是keys的Set集合
         Stream<String> ks = keys.stream();
 
         Collection<Double> values = map.values();
