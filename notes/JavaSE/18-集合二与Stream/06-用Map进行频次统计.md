@@ -21,50 +21,43 @@
 ## 2. 计数与找出所有最高项
 
 ```java
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-
-class BallotCounts {
-    static Map<String, Integer> count(List<String> votes) {
-        Map<String, Integer> counts = new LinkedHashMap<>();
-        for (String vote : votes) {
-            counts.merge(vote, 1, Integer::sum);
-        }
-        return counts;
-    }
-
-    static List<String> leaders(Map<String, Integer> counts) {
-        List<String> result = new ArrayList<>();
-        int highest = 0;
-        for (Map.Entry<String, Integer> entry : counts.entrySet()) {
-            int current = entry.getValue();
-            if (current > highest) {
-                highest = current;
-                result.clear();
-            }
-            if (current == highest && current > 0) {
-                result.add(entry.getKey());
-            }
-        }
-        return result;
-    }
+public class MapDemo4 {
 
     public static void main(String[] args) {
-        Map<String, Integer> counts =
-                count(List.of("展厅", "书屋", "展厅", "剧场", "书屋"));
-        System.out.println(counts);
-        System.out.println(leaders(counts));
-        System.out.println(leaders(count(List.of())));
+        // 1、把80个学生选择的景点数据拿到程序中来。
+        List<String> data = new ArrayList<>();
+        String[] selects = {"A", "B", "C", "D"};
+        Random r = new Random();
+        for (int i = 1; i <= 80; i++) {
+            // 每次模拟一个学生选择一个景点，存入到集合中去。
+            int index = r.nextInt(4); // 0 1 2 3
+            data.add(selects[index]);
+        }
+        System.out.println(data);
+
+        // 2、开始统计每个景点的投票人数
+        // 准备一个Map集合用于统计最终的结果
+        Map<String, Integer> result = new HashMap<>();
+
+        // 3、开始遍历80个景点数据
+        for (String s : data) {
+            // 问问Map集合中是否存在该景点
+            if(result.containsKey(s)){
+                // 说明这个景点之前统计过。其值+1. 存入到Map集合中去
+                result.put(s, result.get(s) + 1);
+            }else {
+                // 说明这个景点是第一次统计，存入"景点=1"
+                result.put(s, 1);
+            }
+        }
+        System.out.println(result);
     }
 }
 ```
 
-实测输出 `{展厅=2, 书屋=2, 剧场=1}`、`[展厅, 书屋]` 和 `[]`。使用 `LinkedHashMap` 使并列者按选项首次出现的顺序列出。
 
 ## 3. 零票与未登记选项
 
-如果需要在结果中显示零票选项，先用所有合法选项初始化为 0，再逐条计数。选项来自外部输入时，先确定如何处理不在候选表中的值，否则 `merge` 会直接把它写入计数表。此处 `leaders` 只选出至少得一票的选项。
+如果需要在结果中显示零票选项，先用所有合法选项初始化为 0，再逐条计数。
 
-若共有 `n` 条记录、`k` 个不同的选项，哈希分布良好时，计数和扫描结果合计期望时间为 `O(n + k)`，计数表空间为 `O(k)`。
+若共有 `n` 位学生、`k` 个不同的选项景点时，哈希分布良好时，计数和扫描结果合计期望时间为 `O(n + k)`，计数表空间为 `O(k)`。
