@@ -138,7 +138,7 @@ public class MapTest2 {
         map2.put("java2",  222);
         map1.putAll(map2); // putAll：把map2集合中的元素全部倒入一份到map1集合中去。
         System.out.println(map1);       // {java3=10, java2=222, java1=10}， 后来的java2覆盖了前面的
-        System.out.println(map2);       // 
+        System.out.println(map2);       // {java3=10, java2=222}
     }
 }    
 ```
