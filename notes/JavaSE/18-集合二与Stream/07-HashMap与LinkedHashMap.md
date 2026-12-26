@@ -23,7 +23,10 @@ OpenJDK 17 的 `HashMap` 使用桶数组，桶内可以是链表，在容量和�
 下面用 Java 17 的 `record` 键。两个字段都参与生成的 `equals` 和 `hashCode`，它们由不可变的 `String` 和 `int` 表示。
 
 ```java
-
+    public class Student implements Comparable<Student> {
+    private String name;
+    private int age;
+    private double height;
 
     @Override
     public boolean equals(Object o) {
@@ -32,10 +35,8 @@ OpenJDK 17 的 `HashMap` 使用桶数组，桶内可以是链表，在容量和�
         Student student = (Student) o;
         return age == student.age && Double.compare(student.height, height) == 0 && Objects.equals(name, student.name);
     }
-
+    }
 ```
-
-
 
 ## 2. LinkedHashMap 如何记录顺序
 
