@@ -22,6 +22,21 @@ OpenJDK 17 的 `HashMap` 使用桶数组，桶内可以是链表，在容量和�
 
 下面用 Java 17 的 `record` 键。两个字段都参与生成的 `equals` 和 `hashCode`，它们由不可变的 `String` 和 `int` 表示。
 
+```java
+
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Student student = (Student) o;
+        return age == student.age && Double.compare(student.height, height) == 0 && Objects.equals(name, student.name);
+    }
+
+```
+
+
+
 ## 2. LinkedHashMap 如何记录顺序
 
 `LinkedHashMap` 在哈希表之外，用一条贯穿条目的双向链表维护迭代次序。默认按首次插入顺序遍历，更新已有键的值会保留它的位置。选择访问顺序后，访问已有映射会把条目移向最近访问的一端。
