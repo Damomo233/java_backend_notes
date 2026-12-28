@@ -24,13 +24,18 @@
 Java `String.length()` 统计的是 **UTF-16 代码单元**。例如 `"😀".length()` 是 2，码点数是 1，UTF-8 编码则占 4 字节。显示字符的个数还可能涉及组合字符。
 
 ## 2. 使用显式字符集 
-Java代码完成对字符的编码
+### 2.1. Java代码完成对字符的编码
     
 | String方法 | 说明 |
 |---|---|
 | `byte[] getBytes()` | 使用平台的默认字符集将该 String 编码为一系列字节，将结果存储到新的字节数组中 |
 | `byte[] getBytes(String charsetName)` | 使用指定的字符集将该 String 编码为一系列字节，将结果存储到新的字节数组中 |        
-
+    
+### 2.2. Java代码完成对字符的解码    
+| String方法 | 说明 |
+|---|---|
+| `String(byte[] bytes)` | 通过使用平台的默认字符集解码指定的字节数组来构造新的 String |
+| `String(byte[] bytes, String charsetName)` | 通过指定的字符集解码指定的字节数组来构造新的 String |    
 
 ```java
 import java.nio.charset.Charset;
@@ -56,7 +61,7 @@ class CharsetRoundTrip {
 
 示例使用 Java 17 的 `HexFormat`。直接打印 `byte[]` 的数值时，Java 的 `byte` 是有符号类型，高位为 1 的字节可能显示为负数，原始八个位保持一致。
 
-### 2.1 默认字符集与替换
+### 2.3 默认字符集与替换
 
 省略 charset 会使用 JVM 默认字符集。Java 18 起默认通常为 UTF-8，较早的 JDK 可能随平台和环境变化。对文件、网络协议或跨程序交换的数据，应明确编码约定。
 
