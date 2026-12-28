@@ -9,6 +9,20 @@
 
 进入 `try` 后，无论正常完成、执行 `return` 或异常传播，通常先执行 `finally`。进程被直接终止等情况下，`finally` 可能来不及运行。手动管理两个资源时，要处理获取第一项后获取第二项失败的情况，并确保关闭第二项抛出异常后仍尝试关闭第一项。在IO流中，final能防止is/os无法照常关闭。
 
+```java
+try {
+        System.out.println(10 / 2);
+        // return; // 跳出方法的执行
+        // System.exit(0); // 虚拟机
+    }catch (Exception e){
+        e.printStackTrace();
+    } finally {
+        System.out.println("===finally执行了一次===");
+    }
+
+    System.out.println(chu(10, 2));
+```
+
 如果 `finally` 自己执行 `return` 或抛出新异常，原有的返回动作或异常可能被取代。负责清理的 `finally` 应避免用 `return` 掩盖本来的结果。
 
 ## 2. try-with-resources 的执行顺序
