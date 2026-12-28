@@ -82,4 +82,42 @@ class FileInfo {
 | `length()` | 文件长度以字节为单位，路径不存在也可能返回 0。目录长度的返回值无可移植含义 |
 | `lastModified()` | 返回自 Unix 纪元起的毫秒数。路径不存在或查询发生 I/O 错误时返回 0 |
 
-**常见错误**是把 `length() == 0` 当作文件不存在的依据。空文件也有零字节。检查与后续操作之间，文件状态仍可能发生变化，最终以实际打开或读取的结果为准。
+**常见错误**是把 `length() == 0` 当作文件不存在的依据。空文件也有零字节。检查与后续操作之间，文件状态仍可能发生变化，最终以实际打开或读取的结果为准。   
+
+```java
+public static void main(String[] args) throws UnsupportedEncodingException {
+        // 1.创建文件对象，指代某个文件
+        File f1 = new File("D:/resource/ab.txt");
+        //File f1 = new File("D:/resource/");
+
+        // 2、public boolean exists()：判断当前文件对象，对应的文件路径是否存在，存在返回true.
+        System.out.println(f1.exists());
+
+        // 3、public boolean isFile() : 判断当前文件对象指代的是否是文件，是文件返回true，反之。
+        System.out.println(f1.isFile());
+
+        // 4、public boolean isDirectory()  : 判断当前文件对象指代的是否是文件夹，是文件夹返回true，反之。
+        System.out.println(f1.isDirectory());
+
+        // 5.public String getName()：获取文件的名称（包含后缀）
+        System.out.println(f1.getName());
+
+        // 6.public long length()：获取文件的大小，返回字节个数
+        System.out.println(f1.length());
+
+        // 7.public long lastModified()：获取文件的最后修改时间。
+        long time = f1.lastModified();
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy/MM/dd HH:mm:ss");
+        System.out.println(sdf.format(time));
+
+        // 8.public String getPath()：获取创建文件对象时，使用的路径
+        File f2 = new File("D:\\resource\\ab.txt");
+        File f3 = new File("file-io-app\\src\\itheima.txt");
+        System.out.println(f2.getPath());
+        System.out.println(f3.getPath());
+
+        // 9.public String getAbsolutePath()：获取绝对路径
+        System.out.println(f2.getAbsolutePath());
+        System.out.println(f3.getAbsolutePath());
+    }
+```
