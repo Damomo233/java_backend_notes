@@ -23,7 +23,14 @@
 
 Java `String.length()` 统计的是 **UTF-16 代码单元**。例如 `"😀".length()` 是 2，码点数是 1，UTF-8 编码则占 4 字节。显示字符的个数还可能涉及组合字符。
 
-## 2. 使用显式字符集
+## 2. 使用显式字符集 
+Java代码完成对字符的编码
+    
+| String方法 | 说明 |
+|---|---|
+| `byte[] getBytes()` | 使用平台的默认字符集将该 String 编码为一系列字节，将结果存储到新的字节数组中 |
+| `byte[] getBytes(String charsetName)` | 使用指定的字符集将该 String 编码为一系列字节，将结果存储到新的字节数组中 |        
+
 
 ```java
 import java.nio.charset.Charset;
