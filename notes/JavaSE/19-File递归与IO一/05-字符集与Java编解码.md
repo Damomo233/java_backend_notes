@@ -62,8 +62,5 @@ public static void main(String[] args) throws Exception {
 
 示例使用 Java 17 的默认编码是`UTF-8`。对应编码要用对应类型解码。直接打印 `byte[]` 的数值时，Java 的 `byte` 是有符号类型，高位为 1 的字节可能显示为负数，原始八个位保持一致。
 
-### 2.3 默认字符集与替换
 
-省略 charset 会使用 JVM 默认字符集。Java 18 起默认通常为 UTF-8，较早的 JDK 可能随平台和环境变化。对文件、网络协议或跨程序交换的数据，应明确编码约定。
 
-便捷的 `new String(bytes, charset)` 会替换无效的输入序列，`getBytes(charset)` 也会替换无法编码的字符。需要发现并拒绝这些情况时，使用 `CharsetDecoder` 或 `CharsetEncoder`，将错误策略设为 `CodingErrorAction.REPORT`。
