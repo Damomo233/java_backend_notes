@@ -29,7 +29,7 @@ public static void main(String[] args) {
         System.out.println(f1.length()); // 文件大小
 
         File f2 = new File("D:/resource");
-        System.out.println(f2.length());
+        System.out.println(f2.length());        // 只检测文件夹本身的大小，不包括文件夹中所含文件大小
 
         // 注意：File对象可以指代一个不存在的文件路径
         File f3 = new File("D:/resource/aaaa.txt");
@@ -47,7 +47,7 @@ public static void main(String[] args) {
 
 ### 1.1 绝对路径与相对路径工作目录
 
-Windows 下的 `D:\\code\\javasepromax\\file-io-app\\src\\itheima.txt` 从盘符根目录开始。Unix 类系统通常以 `/` 开头表示绝对路径。在 Java 字符串中写 Windows 反斜杠时需要转义，例如 `"D:\\data\\report.txt"`。组合目录和子名称时可让构造器处理分隔符。`"file-io-app\\src\\itheima.txt"` 不带盘符，默认是直接去工程下寻找文件的。
+Windows 下的 `D:\\code\\javasepromax\\file-io-app\\src\\itheima.txt` 从盘符根目录开始。Unix 类系统通常以 `/` 开头表示绝对路径。在 Java 字符串中写 Windows 反斜杠时需要转义，例如 `"D:\\data\\report.txt"`。组合目录和子名称时可让构造器处理分隔符。`"file-io-app\\src\\itheima.txt"` 是相对路径，不带盘符，默认是直接去工程下寻找文件的。
 
 相对路径通常从 JVM 启动时使用的**工作目录（Working Directory）**解析。IDE 的运行配置、终端当前目录和测试启动目录可能各不相同。遇到找不到文件时，可以先打印 `getAbsolutePath()` 看程序实际在找哪里。
 
