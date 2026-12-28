@@ -19,6 +19,32 @@
 | 父路径字符串和子名称 | `new File("data", "report.txt")` | 父目录和文件名单独传入 |
 | 父目录对象和子名称 | `new File(directory, "report.txt")` | 已持有父目录对象 |
 
+```java
+public static void main(String[] args) {
+        // 1、创建一个File对象，指代某个具体的文件。
+        // 路径分隔符
+        // File f1 = new File("D:/resource/ab.txt");
+        // File f1 = new File("D:\\resource\\ab.txt");
+        File f1 = new File("D:" + File.separator +"resource" + File.separator + "ab.txt");
+        System.out.println(f1.length()); // 文件大小
+
+        File f2 = new File("D:/resource");
+        System.out.println(f2.length());
+
+        // 注意：File对象可以指代一个不存在的文件路径
+        File f3 = new File("D:/resource/aaaa.txt");
+        System.out.println(f3.length());
+        System.out.println(f3.exists()); // false
+
+        // 我现在要定位的文件是在模块中，应该怎么定位呢？
+        // 绝对路径：带盘符的
+        // File f4 = new File("D:\\code\\javasepromax\\file-io-app\\src\\itheima.txt");
+        // 相对路径（重点）：不带盘符，默认是直接去工程下寻找文件的。
+        File f4 = new File("file-io-app\\src\\itheima.txt");
+        System.out.println(f4.length());
+    }
+```    
+
 ### 1.1 绝对路径与工作目录
 
 Windows 下的 `D:/data/report.txt` 从盘符根目录开始，`D:report.txt` 则没有指定从 D 盘根目录开始。Unix 类系统通常以 `/` 开头表示绝对路径。在 Java 字符串中写 Windows 反斜杠时需要转义，例如 `"D:\\data\\report.txt"`。组合目录和子名称时可让构造器处理分隔符。
