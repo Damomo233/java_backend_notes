@@ -15,7 +15,7 @@
 
 | 构造方式 | 示例 | 适用场景 |
 | --- | --- | --- |
-| 单个路径字符串 | `new File("data/report.txt")` | 已得到完整的路径字符串 |
+| 单个路径字符串 | `new File("data/report.txt")` ，用的最多| 已得到完整的路径字符串 |
 | 父路径字符串和子名称 | `new File("data", "report.txt")` | 父目录和文件名单独传入 |
 | 父目录对象和子名称 | `new File(directory, "report.txt")` | 已持有父目录对象 |
 
