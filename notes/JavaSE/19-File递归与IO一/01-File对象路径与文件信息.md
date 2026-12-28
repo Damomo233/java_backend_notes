@@ -45,9 +45,9 @@ public static void main(String[] args) {
     }
 ```    
 
-### 1.1 绝对路径与工作目录
+### 1.1 绝对路径与相对路径工作目录
 
-Windows 下的 `D:/data/report.txt` 从盘符根目录开始，`D:report.txt` 则没有指定从 D 盘根目录开始。Unix 类系统通常以 `/` 开头表示绝对路径。在 Java 字符串中写 Windows 反斜杠时需要转义，例如 `"D:\\data\\report.txt"`。组合目录和子名称时可让构造器处理分隔符。
+Windows 下的 `D:\\code\\javasepromax\\file-io-app\\src\\itheima.txt` 从盘符根目录开始，`D:report.txt` 则没有指定从 D 盘根目录开始。Unix 类系统通常以 `/` 开头表示绝对路径。在 Java 字符串中写 Windows 反斜杠时需要转义，例如 `"D:\\data\\report.txt"`。组合目录和子名称时可让构造器处理分隔符。
 
 相对路径通常从 JVM 启动时使用的**工作目录（Working Directory）**解析。IDE 的运行配置、终端当前目录和测试启动目录可能各不相同。遇到找不到文件时，可以先打印 `getAbsolutePath()` 看程序实际在找哪里。
 
