@@ -38,28 +38,29 @@ Java `String.length()` 统计的是 **UTF-16 代码单元**。例如 `"😀".len
 | `String(byte[] bytes, String charsetName)` | 通过指定的字符集解码指定的字节数组来构造新的 String |    
 
 ```java
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.HexFormat;
+public static void main(String[] args) throws Exception {
+        // 1、编码
+        String data = "a我b";
+        byte[] bytes = data.getBytes(); // 默认是按照平台字符集（UTF-8）进行编码的。
+        System.out.println(Arrays.toString(bytes)); // [97, -26, -120, -111, 98]
 
-class CharsetRoundTrip {
-    public static void main(String[] args) {
-        String text = "A中";
-        Charset gbk = Charset.forName("GBK");
-        byte[] utf8 = text.getBytes(StandardCharsets.UTF_8);
-        byte[] legacy = text.getBytes(gbk);
-        HexFormat hex = HexFormat.ofDelimiter(" ").withUpperCase();
+        // 按照指定字符集进行编码。
+        byte[] bytes1 = data.getBytes("GBK");
+        System.out.println(Arrays.toString(bytes1));    // [97, -50, -46, 98]
 
-        System.out.println(hex.formatHex(utf8));    // 41 E4 B8 AD
-        System.out.println(hex.formatHex(legacy));  // 41 D6 D0
-        System.out.println(new String(utf8, StandardCharsets.UTF_8)); // A中
-        System.out.println(new String(legacy, gbk));                  // A中
-        System.out.println(new String(legacy, StandardCharsets.UTF_8)); // A��
+        // 2、解码
+        String s1 = new String(bytes); // 按照平台默认编码（UTF-8）解码
+        System.out.println(s1);     // "a我b"
+
+        String s2 = new String(bytes1, "GBK");
+        System.out.println(s2);     // "a我b"
+
+        String s3 = new String(bytes1);
+        System.out.println(s3);     // "a��b"
     }
-}
 ```
 
-示例使用 Java 17 的 `HexFormat`。直接打印 `byte[]` 的数值时，Java 的 `byte` 是有符号类型，高位为 1 的字节可能显示为负数，原始八个位保持一致。
+示例使用 Java 17 的默认编码是`UTF-8`。对应编码要用对应类型解码。直接打印 `byte[]` 的数值时，Java 的 `byte` 是有符号类型，高位为 1 的字节可能显示为负数，原始八个位保持一致。
 
 ### 2.3 默认字符集与替换
 
