@@ -20,38 +20,39 @@
 | 删除目录树 | `FileUtils.deleteDirectory` | 按先子项后父目录的顺序删除 |
 | 读写整份文本 | `readFileToString`、`writeStringToFile` | `Files.readString`、`Files.writeString` |
 
-`Files` 操作 `Path`，表中 `FileUtils` 方法接受 `File`。本地路径可用 `path.toFile()` 转换。`Files.copy(source, target)` 可以复制目录条目，但不会复制其子项。
+`Files` 操作 `Path`，表中 `FileUtils` 方法接受 `File`。本地路径可用 `path.toFile()` 转换。`Files.copy(source, target)` 可以复制目录条目，但不会复制其子项。     
+
+### 如何导入commons-io框架到项目
+① 在项目中创建一个文件夹（dir）：lib
+
+② 将`commons-io-2.6.jar`文件复制到`lib`文件夹
+
+③ 在jar文件上点右键，选择 Add as Library -> 点击`OK`
+
+④ 在类中导包使用
 
 ## 2. 复制目录及其中的文本
 
 ```java
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import org.apache.commons.io.FileUtils;
-
-public class FileToolExample {
     public static void main(String[] args) throws Exception {
-        Path root = Files.createTempDirectory(Path.of("."), "file-tools-");
-        Path input = Files.createDirectories(root.resolve("input").resolve("logs"));
-        Path report = input.resolve("report.txt");
-        FileUtils.writeStringToFile(report.toFile(), "第一条\n", StandardCharsets.UTF_8);
-        FileUtils.writeStringToFile(report.toFile(), "第二条\n", StandardCharsets.UTF_8, true);
 
-        Path archive = root.resolve("archive");
-        FileUtils.copyDirectory(input.getParent().toFile(), archive.toFile());
-        Path copied = archive.resolve("logs").resolve("report.txt");
-        String text = FileUtils.readFileToString(copied.toFile(), StandardCharsets.UTF_8);
-        System.out.print(text);
+        // 用commons-io提供的方法 - 复制文件
+       FileUtils.copyFile(new File("io-app2\\src\\itheima01.txt"), new File("io-app2/src/a.txt"));
 
-        Path singleCopy = root.resolve("single.txt");
-        Files.copy(copied, singleCopy);
-        System.out.println(Files.mismatch(report, singleCopy));
+       // 用commons-io提供的方法 - 复制文件夹（包括文件夹里的内容）
+       FileUtils.copyDirectory(new File("D:\\resource\\dir1"), new File("D:\\resource\\dir2"));
+
+       // 用commons-io提供的方法 - 删除文件夹
+       FileUtils.deleteDirectory(new File("D:\\resource\\dir2"));
+
+        // Java提供的原生代码 - 复制文件
+        Files.copy(Path.of("io-app2\\src\\itheima01.txt"), Path.of("io-app2\\src\\b.txt"));
+
+        // Java提供的原生代码 - 读写整份文本 
+        System.out.println(Files.readString(Path.of("io-app2\\src\\itheima01.txt")));
     }
-}
 ```
 
-输出两行记录和 `-1`。`copyDirectory` 把源目录的内容写到目标目录，因此能在 `archive/logs` 下找到报告。`Files.mismatch` 用于核对单文件副本的字节。
 
 ## 3. 先确认覆盖、边界和数据量
 
