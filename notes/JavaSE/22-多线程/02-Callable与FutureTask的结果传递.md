@@ -11,7 +11,7 @@
 
 ## 1. 返回值要交给谁
 
-`Thread`/`Runnable.run()` 返回 `void`（无返回值）。主线程想取得后台计算的整数时，可以让 **Callable** 的 `call()` 返回整数，再由 **FutureTask** 保管计算结果或异常。
+`Thread`/`Runnable.run()` 返回 `void`（无返回值）。主线程想取得后台计算的整数时，可以让 **Callable** 的 `call()` 返回整数，再由 **FutureTask** 保管计算结果或异常。`Callable`是泛型，需声明线程结束后要返回的数据类型。`FutureTask`同理。
 
 ```text
 主线程构造 Callable<Integer>
