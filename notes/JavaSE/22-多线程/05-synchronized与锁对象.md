@@ -80,7 +80,18 @@ public class Wallet {
 同步方法就是给方法加一个修饰词`synchronized`，其隐含同步代码块的方法，使得每次只能一个线程进入，执行完毕以后自动解锁，其他线程才可以进来执行。
 
 ```java
-修饰符 synchronized 返回值类型 方法名称(形参列表) {
-    操作共享资源的代码
-}
+// 小明 小红线程同时过来的
+    // 同步方法
+    public synchronized void drawMoney(double money) {
+        // 先搞清楚是谁来取钱？
+        String name = Thread.currentThread().getName();
+        // 1、判断余额是否足够
+        if(this.money >= money){
+            System.out.println(name + "来取钱" + money + "成功！");
+            this.money -= money;
+            System.out.println(name + "来取钱后，余额剩余：" + this.money);
+        }else {
+            System.out.println(name + "来取钱：余额不足~");
+        }
+    }
 ```
