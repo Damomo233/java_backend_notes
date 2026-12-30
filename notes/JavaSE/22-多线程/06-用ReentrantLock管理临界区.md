@@ -11,37 +11,46 @@
 
 ## 1. 显式锁的生命周期
 
-**Lock** 是锁操作接口，**ReentrantLock** 是可重入的互斥锁。多个线程必须使用同一个锁实例。把它放在所保护对象的 `final` 字段中，可以避免中途替换。
+**Lock** 是锁操作接口，**ReentrantLock** 是可重入的互斥锁。多个线程必须使用同一个锁实例。把它放在所保护对象的 `final` 字段中，可以避免中途替换。解锁需放在`finally`里。
 
 ```java
-import java.util.concurrent.locks.ReentrantLock;
+public class Account {
+    private String cardId; // 卡号
+    private double money; // 余额。
+    // 创建了一个锁对象
+    private final Lock lk = new ReentrantLock();
 
-public class Seats {
-    private final ReentrantLock lock = new ReentrantLock();
-    private int free = 2;
-
-    int reserve(int n) {
-        lock.lock();
-        try {
-            if (n <= 0) throw new IllegalArgumentException();
-            if (free < n) return -1;
-            free -= n;
-            return free;
-        } finally {
-            lock.unlock();
-        }
+    public Account() {
     }
 
-    public static void main(String[] args) {
-        Seats s = new Seats();
-        System.out.println(s.reserve(1));
-        System.out.println(s.reserve(2));
-        System.out.println(s.reserve(1));
+    public Account(String cardId, double money) {
+        this.cardId = cardId;
+        this.money = money;
+    }
+
+    // 小明 小红线程同时过来的
+    public void drawMoney(double money) {
+        // 先搞清楚是谁来取钱？
+        String name = Thread.currentThread().getName();
+        try {
+            lk.lock(); // 加锁
+            // 1、判断余额是否足够
+            if(this.money >= money){
+                System.out.println(name + "来取钱" + money + "成功！");
+                this.money -= money;
+                System.out.println(name + "来取钱后，余额剩余：" + this.money);
+            }else {
+                System.out.println(name + "来取钱：余额不足~");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            lk.unlock(); // 解锁
+        }
     }
 }
 ```
-
-第一次订座后剩 1，第二次请求超过余量，返回 -1 且不修改状态，第三次订完最后一个座位，返回 0。三条返回路径都会经过 `finally`。传入无效数量而抛出异常时也会释放锁。
+返回路径都会经过 `finally`。try-catch中出现bug抛出异常时也会释放锁。
 
 ### 1.1 为什么获取锁放在 try 前面
 
