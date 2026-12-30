@@ -54,7 +54,16 @@ public class Totals {
 **执行顺序** 如果把 `left.get()` 放到启动右侧之前，两个计算就无法重叠。若只构造任务、从未执行它，也无人取消它，无超时的 `get()` 会一直等下去。 
 
 
+```mermaid
+flowchart LR
+    S("开始") --> A("Task A 5s")
+    S --> B("Task B 2s")
+    A --> C("汇总结果")
+    B --> C
+    C --> D("完成 5s")
 
+    style A fill:#ffcccc,stroke:#e57373,stroke-width:2px,color:#000
+```
 
 
 ## 3. get 的几种结局
