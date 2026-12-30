@@ -80,7 +80,7 @@ public class Launch {
 
 ## 2. 把任务交给线程
 
-让类实现**Runnable接口** 重写`run`方法。实现它的类还可以继承其他父类。`Thread(Runnable target, String name)` 把任务和执行它的线程联系起来。
+让类实现**Runnable接口** 重写`run`方法。实现它的类还可以继承其他父类。`Thread(Runnable target, String name)` 把任务和执行它的线程联系起来。再创建Thread对象通过`start()`方法启动线程。
 
 ```java
 class Labels {
@@ -103,7 +103,7 @@ class Labels {
 }
 ```
 
-三个任务各执行一次，A、B、C 的输出顺序由调度决定。匿名内部类就地给出实现，Lambda 借助目标类型补全方法签名。需要保存构造参数或在多处复用逻辑时，可以像 `PrintLabel` 一样单独定义类。
+
 
 ### 2.1 两个线程拿到同一个任务对象
 
