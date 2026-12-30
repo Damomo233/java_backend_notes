@@ -83,27 +83,46 @@ public class Launch {
 让类实现**Runnable接口** 重写`run`方法。实现它的类还可以继承其他父类。`Thread(Runnable target, String name)` 把任务和执行它的线程联系起来。再创建Thread对象通过`start()`方法启动线程。
 
 ```java
-class Labels {
-    static class PrintLabel implements Runnable {
-        @Override public void run() {
-            System.out.println(Thread.currentThread().getName());
+public class MyRunnable implements Runnable{
+    // 2、重写runnable的run方法
+    @Override
+    public void run() {
+        // 线程要执行的任务。
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("子线程输出 ===》" + i);
         }
     }
-    public static void main(String[] args) {
-        Runnable named = new PrintLabel();
-        Runnable anonymous = new Runnable() {
-            @Override public void run() { System.out.println("B"); }
-        };
-        Runnable shortForm = () -> System.out.println("C");
+}
 
-        new Thread(named, "A").start();
-        new Thread(anonymous).start();
-        new Thread(shortForm).start();
+
+public class ThreadTest2 {
+    public static void main(String[] args) {
+        // 3、创建任务对象。
+        Runnable target = new MyRunnable();
+        // 4、把任务对象交给一个线程对象处理。
+        //  public Thread(Runnable target)
+        new Thread(target).start();
+
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("主线程main输出 ===》" + i);
+        }
     }
 }
 ```
+Runnable/普通类无法运行`start`方法，需要创建thread对象。输出结果为:
 
-
+```text
+主线程main输出 ===》1
+主线程main输出 ===》2
+子线程输出 ===》1
+主线程main输出 ===》3
+主线程main输出 ===》4
+子线程输出 ===》2
+子线程输出 ===》3
+主线程main输出 ===》5
+子线程输出 ===》4
+子线程输出 ===》5
+```
 
 ### 2.1 两个线程拿到同一个任务对象
 
