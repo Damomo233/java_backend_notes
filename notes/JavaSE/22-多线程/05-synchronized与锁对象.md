@@ -11,7 +11,7 @@
 
 ## 1. 锁对象决定谁需要排队
 
-**临界区（Critical Section）** 是需要互斥执行的代码。`synchronized` 是 Java 中用于实现线程同步的关键字，可以通过它给代码块或方法加锁。this 对应的是同步锁，也被称为监视器锁（Monitor Lock）。
+**临界区（Critical Section）** 是需要互斥执行的代码。`synchronized` 是 Java 中用于实现线程同步的关键字，可以通过它给代码块或方法加锁。this 对应的是同步锁，也被称为监视器锁（Monitor Lock）。快捷键：选中临界区所需代码，
 ```java
 synchronized (this) {
     // 临界区：需要保证线程安全的代码
