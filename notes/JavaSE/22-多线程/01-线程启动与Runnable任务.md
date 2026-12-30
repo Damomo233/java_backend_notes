@@ -44,7 +44,7 @@ public class MyThread extends Thread{
     }
 
 ```
-
+让类继承Thread类，main方法（主线程里）创建子线程，通过`start()`方法启动子线程。此时CPU会
 
 ### 1.1 同一个 run 方法由谁执行
 
