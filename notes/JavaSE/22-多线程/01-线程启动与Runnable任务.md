@@ -14,7 +14,19 @@
 **线程（Thread）** 是进程中独立调度的一条执行路径。启动 Java 程序时，主线程进入 `main`。主线程依次调用两个耗时方法时，第一个方法返回后，第二个才会开始。若把其中一项放到新线程，主线程就能继续向下执行。
 
 ```java
-
+/**
+ * 1、让子类继承Thread线程类。
+ */
+public class MyThread extends Thread{
+    // 2、必须重写Thread类的run方法
+    @Override
+    public void run() {
+        // 描述线程的执行任务。
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("子线程MyThread输出：" + i);
+        }
+    }
+}
 ```
 
 ```java
