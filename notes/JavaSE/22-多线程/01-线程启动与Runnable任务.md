@@ -44,7 +44,7 @@ public class MyThread extends Thread{
     }
 
 ```
-让类继承Thread类，main方法（主线程里）创建子线程，通过`start()`方法启动子线程。此时CPU会
+让类继承`Thread`类，重写`run`方法。main方法（主线程里）创建子线程，通过`start()`方法启动子线程此时（多核）CPU会并发处理不同线程。直接调用子线程的`run`方法仍会按顺序执行主线程不同方法
 
 ### 1.1 同一个 run 方法由谁执行
 
