@@ -80,7 +80,7 @@ public class Launch {
 
 ## 2. 把任务交给线程
 
-**Runnable** 用 `void run()` 描述一件事。实现它的类还可以继承其他父类。`Thread(Runnable target, String name)` 把任务和执行它的线程联系起来。
+**Runnable接口** 用 `void run()` 描述一件事。实现它的类还可以继承其他父类。`Thread(Runnable target, String name)` 把任务和执行它的线程联系起来。
 
 ```java
 class Labels {
