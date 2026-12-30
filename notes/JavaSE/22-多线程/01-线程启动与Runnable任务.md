@@ -125,9 +125,28 @@ Runnable/普通类无法运行`start`方法，需要创建thread对象。输出�
 ```
 此方法也可用匿名内部类方法：
 
+```java
+ // 简化形式1：
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                for (int i = 1; i <= 5; i++) {
+                    System.out.println("子线程2输出：" + i);
+                }
+            }
+        }).start();
 
+        // 简化形式2：
+        new Thread(() -> {
+                for (int i = 1; i <= 5; i++) {
+                    System.out.println("子线程3输出：" + i);
+                }
+        }).start();
 
-
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("主线程main输出：" + i);
+        }
+```
 
 ### 2.1 两个线程拿到同一个任务对象
 
