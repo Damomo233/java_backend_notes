@@ -13,6 +13,25 @@
 
 **线程（Thread）** 是进程中独立调度的一条执行路径。启动 Java 程序时，主线程进入 `main`。主线程依次调用两个耗时方法时，第一个方法返回后，第二个才会开始。若把其中一项放到新线程，主线程就能继续向下执行。
 
+```java
+
+```
+
+```java
+// main方法是由一条默认的主线程负责执行。
+    public static void main(String[] args) {
+
+        // 创建MyThread线程类的对象代表一个线程
+        Thread t = new MyThread();
+        // 启动线程（自动执行run方法的）
+        t.start();  // main线程 t线程
+
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("主线程main输出：" + i);
+        }
+    }
+
+```
 
 
 ### 1.1 同一个 run 方法由谁执行
